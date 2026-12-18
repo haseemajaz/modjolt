@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**49 of 50 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**All 50 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 17 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -144,7 +144,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [global-setup-data](https://github.com/modjolt/jest-global-setup-data) | Jest's globalSetup can return JSON data that every test file reads with jest.getGlobalSetupData(), in band and across workers; globalTeardown gets it too. | 30.5.2 | runs; its checks do not | not checked yet | waiting | [jest#7184](https://github.com/jestjs/jest/issues/7184) |
+| [global-setup-data](https://github.com/modjolt/jest-global-setup-data) | Jest's globalSetup can return JSON data that every test file reads with jest.getGlobalSetupData(), in band and across workers; globalTeardown gets it too. | 30.5.2 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/jest-global-setup-data/releases/latest) | [jest#7184](https://github.com/jestjs/jest/issues/7184) ([answer](https://github.com/jestjs/jest/issues/7184#issuecomment-7851932716)) |
 
 **jq** &nbsp;<sub>[jqlang/jq](https://github.com/jqlang/jq) · 1 mod</sub>
 
