@@ -15,7 +15,7 @@ const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mj-outputs-'
 process.env.MODJOLT_UNTRUSTED_HOME = path.join(TMP, 'zones');
 process.env.MODJOLT_STATE_HOME = path.join(TMP, 'state');
 const sb = await import('../src/sandbox.mjs');
-const { deniedPaths, whyBlocked, blockedWrites, leftoversBefore } = await import('../src/blocked.mjs');
+const { deniedPaths, whyBlocked, blockedWrites, blockedAdvice, leftoversBefore } = await import('../src/blocked.mjs');
 const { buildOutputFiles, SIGN_IN_PATH, modReadme } = await import('../src/share.mjs');
 const { execLogged } = await import('../src/util.mjs');
 const { runStep } = await import('../src/checks.mjs');
@@ -172,6 +172,20 @@ test('refused writes are named with the rule and what to do; protected leftovers
   const list = blockedWrites(text, { root, build: true, outputs });
   assert.deepEqual(list.map((b) => [b.path, b.rule]), [['.next/AGENTS.md', 'protected names'], ['package.json', 'dependency files'], ['dist/package.json', 'dependency files'], ['/etc/hosts', 'outside the app']]);
   assert.equal(whyBlocked(`${root}/.next/package.json`, { root, build: true, outputs }), null, 'allowed in a build: no rule to name');
+  assert.match(blockedAdvice(list), /delete that build folder/, 'a real refused write keeps today\'s advice');
+  // a venv Python link to an interpreter the sandbox cannot read is not a refused write: name it and the fix
+  const outsidePython = path.join(TMP, 'diag-outside-python', 'python3.12');
+  fs.mkdirSync(path.dirname(outsidePython), { recursive: true });
+  fs.writeFileSync(outsidePython, 'not a real python\n');
+  fs.mkdirSync(path.join(root, '.apex/venv/bin'), { recursive: true });
+  fs.symlinkSync(outsidePython, path.join(root, '.apex/venv/bin/python'));
+  const venv = blockedWrites('/bin/sh: .apex/venv/bin/python: Operation not permitted', { root, zone: path.join(TMP, 'zones', 'diag') });
+  assert.equal(venv.length, 1);
+  assert.equal(venv[0].path, '.apex/venv/bin/python');
+  assert.match(venv[0].why, new RegExp(outsidePython.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(venv[0].why, /cannot read/);
+  assert.match(venv[0].fix, /modjolt config install .*\/usr\/bin\/python3.*\.apex\/venv/);
+  assert.doesNotMatch(blockedAdvice(venv), /delete that build folder/);
   fs.mkdirSync(path.join(root, '.next/standalone'), { recursive: true });
   fs.writeFileSync(path.join(root, '.next/standalone/package.json'), '{}');
   fs.writeFileSync(path.join(root, '.next/AGENTS.md'), 'x');
