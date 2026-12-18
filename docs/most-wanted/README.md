@@ -54,7 +54,7 @@ Five requests answered together: [an example for every `oneOf` and `anyOf` varia
 
 ## The ones you can have today
 
-Each of these requests is still open in its project. Each has a working mod: the change, checks that fail without it and pass with it, and the exact version it was made for. The two for VS Code and the one for uv are from the top 50.
+Each of these requests was open in its project when its mod was made, and all but one still are: Helm closed its request as not planned on 18 December 2026, so the mod is the way to have it. Each has a working mod: the change, checks that fail without it and pass with it, and the exact version it was made for. The two for VS Code and the one for uv are from the top 50.
 
 | Votes | App | Feature | Open for | Mod |
 |--:|---|---|--:|---|
@@ -67,7 +67,7 @@ Each of these requests is still open in its project. Each has a working mod: the
 | 295 | nvm | [Use .node-version](https://github.com/nvm-sh/nvm/issues/794) | 11.4 years | [nvm-node-version-file](https://github.com/modjolt/nvm-node-version-file) |
 | 261 | Excalidraw | [Paste a spreadsheet as a table](https://github.com/excalidraw/excalidraw/issues/4847) | 4.8 years | [excalidraw-paste-table](https://github.com/modjolt/excalidraw-paste-table) |
 | 152 | HTTPie | [Print the request as a curl command](https://github.com/httpie/cli/issues/325) | 11.7 years | [httpie-to-curl](https://github.com/modjolt/httpie-to-curl) |
-| 150 | Helm | [Set values while packaging a chart](https://github.com/helm/helm/issues/3141) | 9.1 years | [helm-package-values](https://github.com/modjolt/helm-package-values) |
+| 150 | Helm | [Set values while packaging a chart](https://github.com/helm/helm/issues/3141) | 9.1 years (closed) | [helm-package-values](https://github.com/modjolt/helm-package-values) |
 | 134 | FullCalendar | [Continuous scrolling of months](https://github.com/fullcalendar/fullcalendar/issues/2276) | 11.3 years | [fullcalendar-infinite-scroll](https://github.com/modjolt/fullcalendar-infinite-scroll) |
 | 100 | pyenv | [Python version from pyproject.toml](https://github.com/pyenv/pyenv/issues/1233) | 8.1 years | [pyenv-pyproject](https://github.com/modjolt/pyenv-pyproject) |
 | 98 | Swagger UI | [Show the OAuth scopes of each operation](https://github.com/swagger-api/swagger-ui/issues/5062) | 8.0 years | [swagger-ui-oauth-scopes](https://github.com/modjolt/swagger-ui-oauth-scopes) |
