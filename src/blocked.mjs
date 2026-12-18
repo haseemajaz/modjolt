@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { OUTPUT_NAMES, protectedRel } from './sandbox.mjs';
+import { OUTPUT_NAMES, protectedRel, readableRoots } from './sandbox.mjs';
 
 const DENIED = /\b(EPERM|EACCES|EROFS)\b|operation not permitted|read-only file system|permission denied/i;
 // a path in a line that reports a refusal: quoted ('…', "…", `…`) or before ": Operation not permitted" (sh, cp, rm, mkdir)
@@ -40,6 +40,20 @@ export function whyBlocked(p, { root, cwd = root, zone = null, build = false, in
   // (resolve what exists of it: a link inside the app can lead out of it)
   for (let d = abs, rest = ''; d !== path.dirname(d); rest = path.join(path.basename(d), rest), d = path.dirname(d)) if (fs.existsSync(d)) { a = path.join(real(d), rest); break; }
   const inside = (x, d) => x === d || x.startsWith(`${d}/`);
+  // A venv link (.apex/venv/bin/python) to a Python outside the folders the sandbox opens (uv's own
+  // downloaded interpreter, say) fails as "Operation not permitted" on the link, but nothing was written
+  // and there is nothing to delete: name that Python and how to remake the environment instead.
+  const linkSegs = path.relative(r, abs).split(path.sep);
+  if (linkSegs.length === 4 && linkSegs[0] === '.apex' && linkSegs[1] === 'venv' && linkSegs[2] === 'bin') {
+    let target = null;
+    try { if (fs.lstatSync(abs).isSymbolicLink()) target = fs.realpathSync(abs); } catch { /* no link, or a broken one: the rules below */ }
+    if (target) {
+      if (!readableRoots(r, zone).some((d) => d && inside(target, d))) {
+        return { rule: 'unreadable Python', why: `this link leads to ${target}, which is outside the folders the sandbox opens, so isolated steps cannot read that Python`, fix: 'make the environment again with the system Python, for example: modjolt config install \'uv venv -q --clear -p /usr/bin/python3 .apex/venv && uv pip install -q -p .apex/venv/bin/python -e .\' then: modjolt install' };
+      }
+      a = abs; // a readable Python: judge the link where it sits, not where it leads
+    }
+  }
   if (zone && inside(a, real(zone))) return null;
   if (!inside(a, r)) return { rule: 'outside the app', why: 'isolated steps write only inside the app\'s folder and their own zone ($TMPDIR, the stand-in home folder); everything else on this computer is closed to them', fix: 'write temporary files to $TMPDIR and build output to $MODJOLT_BUILD or a build folder inside the app' };
   const rel = path.relative(r, a);
@@ -84,7 +98,9 @@ export function retryWatcher(ctx, { times = 20 } = {}) {
 export function blockedAdvice(list, step = 'the build') {
   if (!list.length) return '';
   const lines = list.slice(0, 5).map((b) => `    ${b.path}: refused (${b.rule}): ${b.why}${b.fix ? `. What to do: ${b.fix}` : ''}`);
-  return `${step} was refused these writes by the sandbox:\n${lines.join('\n')}${list.length > 5 ? `\n    … and ${list.length - 5} more` : ''}\n    If a file there is left over from an earlier build made outside the sandbox, delete that build folder (it is build output: git ignores it) and run this again.`;
+  const leftover = list.some((b) => b.rule !== 'unreadable Python') ? '\n    If a file there is left over from an earlier build made outside the sandbox, delete that build folder (it is build output: git ignores it) and run this again.' : '';
+  const head = list.every((b) => b.rule === 'unreadable Python') ? `${step} could not read the app's Python:` : `${step} was refused these writes by the sandbox:`;
+  return `${head}\n${lines.join('\n')}${list.length > 5 ? `\n    … and ${list.length - 5} more` : ''}${leftover}`;
 }
 
 /**
