@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 40 mods are ready to use today**: 36 install with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 4 as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 40 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 5 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -25,7 +25,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [variant-examples](https://github.com/modjolt/swagger-ui-variant-examples) | An example for every oneOf and anyOf variant in Swagger UI, in responses and request bodies, with a menu to choose. | v5.36.0 | runs natively | not checked yet | **ready**: Mac | [swagger-ui#3803](https://github.com/swagger-api/swagger-ui/issues/3803) ([answer](https://github.com/swagger-api/swagger-ui/issues/3803#issuecomment-7801113221)), [swagger-ui#10765](https://github.com/swagger-api/swagger-ui/issues/10765) |
 | [model-links](https://github.com/modjolt/swagger-ui-model-links) | Deep links to schemas in Swagger UI: a URL per schema and a jump icon next to every $ref type. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#1369](https://github.com/swagger-api/swagger-ui/issues/1369) ([answer](https://github.com/swagger-api/swagger-ui/issues/1369#issuecomment-7655726250)) |
 | [example-placeholders](https://github.com/modjolt/swagger-ui-example-placeholders) | Parameter examples show as placeholders in Try it out instead of being sent as values; defaults still fill in. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#5776](https://github.com/swagger-api/swagger-ui/issues/5776) ([answer](https://github.com/swagger-api/swagger-ui/issues/5776#issuecomment-7661045779)) |
-| [lock-icon](https://github.com/modjolt/swagger-ui-lock-icon) | Swagger UI padlocks closed until you authorize, open after, like a real lock. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#4402](https://github.com/swagger-api/swagger-ui/issues/4402) |
+| [lock-icon](https://github.com/modjolt/swagger-ui-lock-icon) | Swagger UI padlocks closed until you authorize, open after, like a real lock. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#4402](https://github.com/swagger-api/swagger-ui/issues/4402) ([answer](https://github.com/swagger-api/swagger-ui/issues/4402#issuecomment-7825188076)) |
 
 **CyberChef** &nbsp;<sub>[gchq/CyberChef](https://github.com/gchq/CyberChef) · 3 mods</sub>
 
@@ -82,7 +82,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [infinite-month](https://github.com/modjolt/fullcalendar-infinite-scroll) | A month calendar that scrolls on without an end, in both directions, with the title following along. For React, Vue, Angular and plain JavaScript. | v7.2.0 | runs; its checks do not | not checked yet | yes, as a [download](https://github.com/modjolt/fullcalendar-infinite-scroll/releases/latest) | [fullcalendar#2276](https://github.com/fullcalendar/fullcalendar/issues/2276) ([answer](https://github.com/fullcalendar/fullcalendar/issues/2276#issuecomment-7822684569)) |
+| [infinite-month](https://github.com/modjolt/fullcalendar-infinite-scroll) | A month calendar that scrolls on without an end, in both directions, with the title following along. For React, Vue, Angular and plain JavaScript. | v7.2.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/fullcalendar-infinite-scroll/releases/latest) | [fullcalendar#2276](https://github.com/fullcalendar/fullcalendar/issues/2276) ([answer](https://github.com/fullcalendar/fullcalendar/issues/2276#issuecomment-7822684569)) |
 
 **GraphQL Voyager** &nbsp;<sub>[APIs-guru/graphql-voyager](https://github.com/APIs-guru/graphql-voyager) · 1 mod</sub>
 
@@ -94,7 +94,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [package-values](https://github.com/modjolt/helm-package-values) | helm package takes --set and --values, so CI can put an image tag into a chart while packaging it, and values.yaml keeps its comments. | v4.3.3 | runs natively | not checked yet | yes, as a [download](https://github.com/modjolt/helm-package-values/releases/latest) | [helm#3141](https://github.com/helm/helm/issues/3141) ([answer](https://github.com/helm/helm/issues/3141#issuecomment-7822095586)) |
+| [package-values](https://github.com/modjolt/helm-package-values) | helm package takes --set and --values, so CI can put an image tag into a chart while packaging it, and values.yaml keeps its comments. | v4.3.3 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/helm-package-values/releases/latest) | [helm#3141](https://github.com/helm/helm/issues/3141) ([answer](https://github.com/helm/helm/issues/3141#issuecomment-7822095586)) |
 
 **Homer** &nbsp;<sub>[homer-dashboard/homer](https://github.com/homer-dashboard/homer) · 1 mod</sub>
 
@@ -106,7 +106,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [curl-command](https://github.com/modjolt/httpie-to-curl) | Add --curl to any HTTPie command and it prints the same request as a curl command, with logins, saved sessions, forms and files. | 3.2.4 | runs natively | not checked yet | yes, as a [download](https://github.com/modjolt/httpie-to-curl/releases/latest) | [cli#325](https://github.com/httpie/cli/issues/325) ([answer](https://github.com/httpie/cli/issues/325#issuecomment-7819158631)) |
+| [curl-command](https://github.com/modjolt/httpie-to-curl) | Add --curl to any HTTPie command and it prints the same request as a curl command, with logins, saved sessions, forms and files. | 3.2.4 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/httpie-to-curl/releases/latest) | [cli#325](https://github.com/httpie/cli/issues/325) ([answer](https://github.com/httpie/cli/issues/325#issuecomment-7819158631)) |
 
 **json-server** &nbsp;<sub>[typicode/json-server](https://github.com/typicode/json-server) · 1 mod</sub>
 
@@ -124,7 +124,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [tensor-heatmap](https://github.com/modjolt/netron-tensor-heatmap) | See a weight tensor as a colour heatmap under its values in Netron's sidebar. | v9.4.0 | runs; its checks do not | not checked yet | **ready**: Mac | [netron#65](https://github.com/lutzroeder/netron/issues/65) ([answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)) |
+| [tensor-heatmap](https://github.com/modjolt/netron-tensor-heatmap) | See a weight tensor as a colour heatmap under its values in Netron's sidebar. | v9.4.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/netron-tensor-heatmap/releases/latest) | [netron#65](https://github.com/lutzroeder/netron/issues/65) ([answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)) |
 
 **npm-check-updates** &nbsp;<sub>[raineorshine/npm-check-updates](https://github.com/raineorshine/npm-check-updates) · 1 mod</sub>
 
@@ -142,7 +142,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [keep-my-code](https://github.com/modjolt/prettier-keep-my-code) | Keep method chains and destructuring on several lines in Prettier, print void tags without a slash, and ignore a range of lines in JavaScript, TypeScript, CSS and HTML. | 3.10.3 | runs natively | not checked yet | **ready**: Mac | [prettier#5246](https://github.com/prettier/prettier/issues/5246), [prettier#5287](https://github.com/prettier/prettier/issues/5287), [prettier#7884](https://github.com/prettier/prettier/issues/7884) ([answer](https://github.com/prettier/prettier/issues/7884#issuecomment-7802404359)), [prettier#2550](https://github.com/prettier/prettier/issues/2550) |
+| [keep-my-code](https://github.com/modjolt/prettier-keep-my-code) | Keep method chains and destructuring on several lines in Prettier, print void tags without a slash, and ignore a range of lines in JavaScript, TypeScript, CSS and HTML. | 3.10.3 | runs natively | not checked yet | **ready**: Mac | [prettier#5246](https://github.com/prettier/prettier/issues/5246) ([answer](https://github.com/prettier/prettier/issues/5246#issuecomment-7823545160)), [prettier#5287](https://github.com/prettier/prettier/issues/5287), [prettier#7884](https://github.com/prettier/prettier/issues/7884) ([answer](https://github.com/prettier/prettier/issues/7884#issuecomment-7802404359)), [prettier#2550](https://github.com/prettier/prettier/issues/2550) |
 
 **pyenv** &nbsp;<sub>[pyenv/pyenv](https://github.com/pyenv/pyenv) · 1 mod</sub>
 
@@ -172,7 +172,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [ignore-blocks](https://github.com/modjolt/typescript-ignore-blocks) | @ts-ignore-start and @ts-ignore-end around a whole block or a group of imports, the same for @ts-expect-error, and @ts-ignore TS2345 to ignore only the errors you name. | v7.0.2 | runs natively | not checked yet | yes, as a [download](https://github.com/modjolt/typescript-ignore-blocks/releases/latest) | [TypeScript#19573](https://github.com/microsoft/TypeScript/issues/19573) ([answer](https://github.com/microsoft/TypeScript/issues/19573#issuecomment-7819316096)), [TypeScript#19139](https://github.com/microsoft/TypeScript/issues/19139) |
+| [ignore-blocks](https://github.com/modjolt/typescript-ignore-blocks) | @ts-ignore-start and @ts-ignore-end around a whole block or a group of imports, the same for @ts-expect-error, and @ts-ignore TS2345 to ignore only the errors you name. | v7.0.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/typescript-ignore-blocks/releases/latest) | [TypeScript#19573](https://github.com/microsoft/TypeScript/issues/19573) ([answer](https://github.com/microsoft/TypeScript/issues/19573#issuecomment-7819316096)), [TypeScript#19139](https://github.com/microsoft/TypeScript/issues/19139) |
 
 **Uptime Kuma** &nbsp;<sub>[louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) · 1 mod</sub>
 
