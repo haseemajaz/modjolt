@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 43 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 8 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 43 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 10 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -39,7 +39,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#519](https://github.com/microsoft/vscode/issues/519) ([answer](https://github.com/microsoft/vscode/issues/519#issuecomment-7783945051)) |
+| [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-ui-font/releases/latest) | [vscode#519](https://github.com/microsoft/vscode/issues/519) ([answer](https://github.com/microsoft/vscode/issues/519#issuecomment-7783945051)) |
 | [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#3130](https://github.com/microsoft/vscode/issues/3130) ([answer](https://github.com/microsoft/vscode/issues/3130#issuecomment-7813298099)) |
 
 **AdGuard Home** &nbsp;<sub>[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome) · 1 mod</sub>
@@ -202,7 +202,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [uv-tasks](https://github.com/modjolt/uv-tasks) | Name your project's commands in pyproject.toml under [tool.uv.tasks] and run them with uv run, with arguments, environment variables and chains. | 0.13.16 | runs natively | not checked yet | **ready**: Mac | [uv#5903](https://github.com/astral-sh/uv/issues/5903) |
+| [uv-tasks](https://github.com/modjolt/uv-tasks) | Name your project's commands in pyproject.toml under [tool.uv.tasks] and run them with uv run, with arguments, environment variables and chains. | 0.13.16 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/uv-tasks/releases/latest) | [uv#5903](https://github.com/astral-sh/uv/issues/5903) |
 
 *On a Mac and On Linux say where the app runs when you add the mod as someone else's mod with ModJolt 0.4.0-rc.6. On a Mac, **runs natively**: the app runs on the Mac and its checks passed there. **runs; its checks do not**: we installed and built it on a Mac and tried the feature there. Its checks need a browser, which ModJolt does not start for someone else's code on a Mac, so ModJolt marks it NOT CHECKED ON THIS MAC. **not a Mac install**: it did not install, build or work when we tried it on a Mac. On Linux, **runs; checked in a Debian VM**: checked in the maintainers' Debian 13 virtual machine, not on hardware. **not checked yet** and **known issue** are explained on the mod's page. **Ready**: checked on at least one of these. Details: [PLATFORMS](PLATFORMS.md).*
 
