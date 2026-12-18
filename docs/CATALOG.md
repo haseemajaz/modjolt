@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-46 official mods for 34 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+50 official mods for 36 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 46 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 13 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**49 of 50 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -27,6 +27,15 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [example-placeholders](https://github.com/modjolt/swagger-ui-example-placeholders) | Parameter examples show as placeholders in Try it out instead of being sent as values; defaults still fill in. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#5776](https://github.com/swagger-api/swagger-ui/issues/5776) ([answer](https://github.com/swagger-api/swagger-ui/issues/5776#issuecomment-7661045779)) |
 | [lock-icon](https://github.com/modjolt/swagger-ui-lock-icon) | Swagger UI padlocks closed until you authorize, open after, like a real lock. | v5.36.0 | runs; its checks do not | known issue | **ready**: Mac | [swagger-ui#4402](https://github.com/swagger-api/swagger-ui/issues/4402) ([answer](https://github.com/swagger-api/swagger-ui/issues/4402#issuecomment-7825188076)) |
 
+**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 4 mods</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-ui-font/releases/latest) | [vscode#519](https://github.com/microsoft/vscode/issues/519) ([answer](https://github.com/microsoft/vscode/issues/519#issuecomment-7783945051)) |
+| [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#3130](https://github.com/microsoft/vscode/issues/3130) ([answer](https://github.com/microsoft/vscode/issues/3130#issuecomment-7813298099)) |
+| [view-widths](https://github.com/modjolt/vscode-view-widths) | Give each side bar view its own width in VS Code: workbench.sideBar.viewWidths sets a width per view and a default, workbench.secondarySideBar.viewWidths does the same for the secondary side bar, and workbench.sideBar.rememberWidthPerView keeps the width each view was dragged to. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-view-widths/releases/latest) | [vscode#158603](https://github.com/microsoft/vscode/issues/158603) |
+| [ext-workspace](https://github.com/modjolt/vscode-workspace-extensions) | Turn extensions off or on per project in VS Code from the workspace settings: extensions.disabledInWorkspace and extensions.enabledInWorkspace, in .vscode/settings.json or a .code-workspace file, honoured only in trusted workspaces. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-workspace-extensions/releases/latest) | [vscode#40239](https://github.com/microsoft/vscode/issues/40239) ([answer](https://github.com/microsoft/vscode/issues/40239#issuecomment-7851545504)) |
+
 **CyberChef** &nbsp;<sub>[gchq/CyberChef](https://github.com/gchq/CyberChef) · 3 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
@@ -35,18 +44,17 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [zstd](https://github.com/modjolt/cyberchef-zstd) | Zstd Compress and Decompress operations in CyberChef, with Detect File Type and Magic support. | v11.7.0 | runs; its checks do not | not checked yet | **ready**: Mac | [CyberChef#1470](https://github.com/gchq/CyberChef/issues/1470) ([answer](https://github.com/gchq/CyberChef/issues/1470#issuecomment-7657629493)) |
 | [svg](https://github.com/modjolt/cyberchef-svg-render) | Render Image shows SVG safely (as an image, no scripts run), with an optional background. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux | [CyberChef#1393](https://github.com/gchq/CyberChef/issues/1393) ([answer](https://github.com/gchq/CyberChef/issues/1393#issuecomment-7661486025)) |
 
-**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 2 mods</sub>
-
-| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
-|---|---|---|---|---|---|---|
-| [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-ui-font/releases/latest) | [vscode#519](https://github.com/microsoft/vscode/issues/519) ([answer](https://github.com/microsoft/vscode/issues/519#issuecomment-7783945051)) |
-| [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#3130](https://github.com/microsoft/vscode/issues/3130) ([answer](https://github.com/microsoft/vscode/issues/3130#issuecomment-7813298099)) |
-
 **AdGuard Home** &nbsp;<sub>[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome) · 1 mod</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [rewrite-ttl](https://github.com/modjolt/adguardhome-rewrite-ttl) | DNS rewrites get their own TTL, for example 300 seconds, so devices stop asking again every 10 seconds, while blocked answers keep their short TTL. | v1.0.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/adguardhome-rewrite-ttl/releases/latest) | [AdGuardHome#1518](https://github.com/AdguardTeam/AdGuardHome/issues/1518) ([answer](https://github.com/AdguardTeam/AdGuardHome/issues/1518#issuecomment-7837780786)) |
+
+**Atuin** &nbsp;<sub>[atuinsh/atuin](https://github.com/atuinsh/atuin) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [up-inline](https://github.com/modjolt/atuin-up-inline) | Atuin's up arrow, the classic way: with up_arrow_inline = true, Up and Down step through Atuin history on the command line itself (prefix = what you typed), instead of opening the full-screen search. zsh and bash. | v18.29.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/atuin-up-inline/releases/latest) | [atuin#798](https://github.com/atuinsh/atuin/issues/798) ([answer](https://github.com/atuinsh/atuin/issues/798#issuecomment-7851558861)) |
 
 **AWS CLI** &nbsp;<sub>[aws/aws-cli](https://github.com/aws/aws-cli) · 1 mod</sub>
 
@@ -131,6 +139,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [curl-command](https://github.com/modjolt/httpie-to-curl) | Add --curl to any HTTPie command and it prints the same request as a curl command, with logins, saved sessions, forms and files. | 3.2.4 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/httpie-to-curl/releases/latest) | [cli#325](https://github.com/httpie/cli/issues/325) ([answer](https://github.com/httpie/cli/issues/325#issuecomment-7819158631)) |
+
+**jest** &nbsp;<sub>[jestjs/jest](https://github.com/jestjs/jest) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [global-setup-data](https://github.com/modjolt/jest-global-setup-data) | Jest's globalSetup can return JSON data that every test file reads with jest.getGlobalSetupData(), in band and across workers; globalTeardown gets it too. | 30.5.2 | runs; its checks do not | not checked yet | waiting | [jest#7184](https://github.com/jestjs/jest/issues/7184) |
 
 **jq** &nbsp;<sub>[jqlang/jq](https://github.com/jqlang/jq) · 1 mod</sub>
 
