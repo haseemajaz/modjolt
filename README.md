@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 50 mods for 36 apps ↓](#the-catalog)**
+**[See all 51 mods for 36 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**All 50 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 17 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 51 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 18 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -225,6 +225,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 |  | [view-widths](https://github.com/modjolt/vscode-view-widths) | Give each side bar view its own width in VS Code: workbench.sideBar.viewWidths sets a width per view and a default, workbench.secondarySideBar.viewWidths does the same for the secondary side bar, and workbench.sideBar.rememberWidthPerView keeps the width each view was dragged to. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-view-widths/releases/latest) |
 |  | [ext-workspace](https://github.com/modjolt/vscode-workspace-extensions) | Turn extensions off or on per project in VS Code from the workspace settings: extensions.disabledInWorkspace and extensions.enabledInWorkspace, in .vscode/settings.json or a .code-workspace file, honoured only in trusted workspaces. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-workspace-extensions/releases/latest) |
+|  | [activity-icon-size](https://github.com/modjolt/vscode-activity-bar-icon-size) | A setting for the size of VS Code's Activity Bar icons, workbench.activityBar.iconSize (12 to 48 px): make them bigger or smaller, with the bar growing to fit, live. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-activity-bar-icon-size/releases/latest) |
 | **[CyberChef](https://github.com/gchq/CyberChef)** | [brotli](https://github.com/modjolt/cyberchef-brotli) | Brotli Compress and Brotli Decompress operations in CyberChef, lazily loaded. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [zstd](https://github.com/modjolt/cyberchef-zstd) | Zstd Compress and Decompress operations in CyberChef, with Detect File Type and Magic support. | v11.7.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 |  | [svg](https://github.com/modjolt/cyberchef-svg-render) | Render Image shows SVG safely (as an image, no scripts run), with an optional background. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
