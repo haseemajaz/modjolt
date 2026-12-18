@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-43 official mods for 31 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+45 official mods for 33 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 43 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 10 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 45 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 11 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -126,6 +126,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 |---|---|---|---|---|---|---|
 | [curl-command](https://github.com/modjolt/httpie-to-curl) | Add --curl to any HTTPie command and it prints the same request as a curl command, with logins, saved sessions, forms and files. | 3.2.4 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/httpie-to-curl/releases/latest) | [cli#325](https://github.com/httpie/cli/issues/325) ([answer](https://github.com/httpie/cli/issues/325#issuecomment-7819158631)) |
 
+**jq** &nbsp;<sub>[jqlang/jq](https://github.com/jqlang/jq) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [quiet](https://github.com/modjolt/jq-quiet) | jq -q / --quiet, like grep -q: test a value with jq -eq '.key' file.json without printing it. The exit status and error messages stay exactly as without the option. | jq-1.8.2 | runs natively | not checked yet | **ready**: Mac | [jq#1225](https://github.com/jqlang/jq/issues/1225) |
+
 **json-server** &nbsp;<sub>[typicode/json-server](https://github.com/typicode/json-server) · 1 mod</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
@@ -167,6 +173,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [pyproject](https://github.com/modjolt/pyenv-pyproject) | pyenv picks the Python version from pyproject.toml requires-python when a project has no .python-version (opt-in). | v2.9.0 | runs natively | not checked yet | **ready**: Mac | [pyenv#1233](https://github.com/pyenv/pyenv/issues/1233) ([answer](https://github.com/pyenv/pyenv/issues/1233#issuecomment-7674445078)) |
+
+**restic** &nbsp;<sub>[restic/restic](https://github.com/restic/restic) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [strip-prefix](https://github.com/modjolt/restic-strip-prefix) | Back up a mounted LVM, ZFS or btrfs snapshot as if it were the live system: restic backup --strip-prefix DIR stores DIR as /, so the next backup finds its parent wherever the snapshot is mounted. | v0.20.0 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/restic-strip-prefix/releases/latest) | [restic#2092](https://github.com/restic/restic/issues/2092) ([answer](https://github.com/restic/restic/issues/2092#issuecomment-7838915342)) |
 
 **reveal.js** &nbsp;<sub>[hakimel/reveal.js](https://github.com/hakimel/reveal.js) · 1 mod</sub>
 
