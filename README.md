@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 45 mods for 33 apps ↓](#the-catalog)**
+**[See all 46 mods for 34 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**All 45 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 12 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 46 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 13 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -236,6 +236,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 | **[fd](https://github.com/sharkdp/fd)** | [config-file](https://github.com/modjolt/fd-config-file) | fd reads default options from a config file named by FD_CONFIG_PATH (opt-in); the command line wins and --no-config skips it. | v10.5.2 | runs natively | not checked yet | **ready**: Mac |
 | **[Flame](https://github.com/pawelmalak/flame)** | [simple-icons](https://github.com/modjolt/flame-simple-icons) | Brand icons from Simple Icons (si:github) for Flame apps and bookmarks, drawn like its Material Design icons. | v2.4.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 | **[FullCalendar](https://github.com/fullcalendar/fullcalendar)** | [infinite-month](https://github.com/modjolt/fullcalendar-infinite-scroll) | A month calendar that scrolls on without an end, in both directions, with the title following along. For React, Vue, Angular and plain JavaScript. | v7.2.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/fullcalendar-infinite-scroll/releases/latest) |
+| **[Git LFS](https://github.com/git-lfs/git-lfs)** | [dehydrate](https://github.com/modjolt/git-lfs-dehydrate) | git lfs dehydrate: turn checked-out LFS files back into pointer files to free disk space, the opposite of git lfs checkout. Modified files are skipped, git status stays clean, and --drop-objects also frees .git/lfs once the commit is on the remote. | v3.8.1 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/git-lfs-dehydrate/releases/latest) |
 | **[GraphQL Voyager](https://github.com/APIs-guru/graphql-voyager)** | [export-image](https://github.com/modjolt/graphql-voyager-export-image) | Export GraphQL Voyager's schema graph as a self-contained SVG or a PNG at 1x/2x/4x. | v2.1.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[Helm](https://github.com/helm/helm)** | [package-values](https://github.com/modjolt/helm-package-values) | helm package takes --set and --values, so CI can put an image tag into a chart while packaging it, and values.yaml keeps its comments. | v4.3.3 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/helm-package-values/releases/latest) |
 | **[Homer](https://github.com/homer-dashboard/homer)** | [collapsible-groups](https://github.com/modjolt/homer-collapsible-groups) | Collapsible service groups in the Homer dashboard, remembered per group; collapsed: true in config. | v26.12.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |

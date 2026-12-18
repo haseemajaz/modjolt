@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-45 official mods for 33 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+46 official mods for 34 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 45 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 12 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 46 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 13 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -101,6 +101,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [infinite-month](https://github.com/modjolt/fullcalendar-infinite-scroll) | A month calendar that scrolls on without an end, in both directions, with the title following along. For React, Vue, Angular and plain JavaScript. | v7.2.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/fullcalendar-infinite-scroll/releases/latest) | [fullcalendar#2276](https://github.com/fullcalendar/fullcalendar/issues/2276) ([answer](https://github.com/fullcalendar/fullcalendar/issues/2276#issuecomment-7822684569)) |
+
+**Git LFS** &nbsp;<sub>[git-lfs/git-lfs](https://github.com/git-lfs/git-lfs) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [dehydrate](https://github.com/modjolt/git-lfs-dehydrate) | git lfs dehydrate: turn checked-out LFS files back into pointer files to free disk space, the opposite of git lfs checkout. Modified files are skipped, git status stays clean, and --drop-objects also frees .git/lfs once the commit is on the remote. | v3.8.1 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/git-lfs-dehydrate/releases/latest) | [git-lfs#1189](https://github.com/git-lfs/git-lfs/issues/1189) ([answer](https://github.com/git-lfs/git-lfs/issues/1189#issuecomment-7839459449)) |
 
 **GraphQL Voyager** &nbsp;<sub>[APIs-guru/graphql-voyager](https://github.com/APIs-guru/graphql-voyager) · 1 mod</sub>
 
