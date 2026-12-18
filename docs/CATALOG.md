@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-40 official mods for 28 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+43 official mods for 31 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 40 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 5 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**42 of 43 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -41,6 +41,24 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 |---|---|---|---|---|---|---|
 | [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#519](https://github.com/microsoft/vscode/issues/519) ([answer](https://github.com/microsoft/vscode/issues/519#issuecomment-7783945051)) |
 | [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac | [vscode#3130](https://github.com/microsoft/vscode/issues/3130) ([answer](https://github.com/microsoft/vscode/issues/3130#issuecomment-7813298099)) |
+
+**AdGuard Home** &nbsp;<sub>[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [rewrite-ttl](https://github.com/modjolt/adguardhome-rewrite-ttl) | DNS rewrites get their own TTL, for example 300 seconds, so devices stop asking again every 10 seconds, while blocked answers keep their short TTL. | v1.0.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/adguardhome-rewrite-ttl/releases/latest) | [AdGuardHome#1518](https://github.com/AdguardTeam/AdGuardHome/issues/1518) ([answer](https://github.com/AdguardTeam/AdGuardHome/issues/1518#issuecomment-7837780786)) |
+
+**AWS CLI** &nbsp;<sub>[aws/aws-cli](https://github.com/aws/aws-cli) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [config-d](https://github.com/modjolt/aws-cli-config-d) | Keep AWS profiles in separate files in ~/.aws/config.d/, one per organization or team, and the AWS CLI reads them all as part of ~/.aws/config. | 2.44.3 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/aws-cli-config-d/releases/latest) | [aws-cli#9036](https://github.com/aws/aws-cli/issues/9036) ([answer](https://github.com/aws/aws-cli/issues/9036#issuecomment-7837781229)) |
+
+**Backrest** &nbsp;<sub>[garethgeorge/backrest](https://github.com/garethgeorge/backrest) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [restore-original](https://github.com/modjolt/backrest-restore-original) | Restore files from a Backrest snapshot straight back to where they were backed up, with an overwrite mode you choose: keep, replace if older, replace if changed, or always replace. | v1.15.1 | runs natively | not checked yet | waiting | [backrest#118](https://github.com/garethgeorge/backrest/issues/118) |
 
 **ChartDB** &nbsp;<sub>[chartdb/chartdb](https://github.com/chartdb/chartdb) · 1 mod</sub>
 

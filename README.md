@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 40 mods for 28 apps ↓](#the-catalog)**
+**[See all 43 mods for 31 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**All 40 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 5 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**42 of 43 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -226,6 +226,9 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [svg](https://github.com/modjolt/cyberchef-svg-render) | Render Image shows SVG safely (as an image, no scripts run), with an optional background. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[VS Code](https://github.com/microsoft/vscode)** | [ui-font](https://github.com/modjolt/vscode-ui-font) | Two settings, workbench.fontFamily and workbench.fontSize, change the font and the size of the whole VS Code interface at once. Code and the terminal keep their own. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 |  | [mouse-shortcuts](https://github.com/modjolt/vscode-mouse-shortcuts) | Mouse buttons and the wheel in keybindings.json: middle click, side buttons, ctrl+click or any combination can run any VS Code command, and built-in clicks can be turned off. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac |
+| **[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome)** | [rewrite-ttl](https://github.com/modjolt/adguardhome-rewrite-ttl) | DNS rewrites get their own TTL, for example 300 seconds, so devices stop asking again every 10 seconds, while blocked answers keep their short TTL. | v1.0.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/adguardhome-rewrite-ttl/releases/latest) |
+| **[AWS CLI](https://github.com/aws/aws-cli)** | [config-d](https://github.com/modjolt/aws-cli-config-d) | Keep AWS profiles in separate files in ~/.aws/config.d/, one per organization or team, and the AWS CLI reads them all as part of ~/.aws/config. | 2.44.3 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/aws-cli-config-d/releases/latest) |
+| **[Backrest](https://github.com/garethgeorge/backrest)** | [restore-original](https://github.com/modjolt/backrest-restore-original) | Restore files from a Backrest snapshot straight back to where they were backed up, with an overwrite mode you choose: keep, replace if older, replace if changed, or always replace. | v1.15.1 | runs natively | not checked yet | waiting |
 | **[ChartDB](https://github.com/chartdb/chartdb)** | [comments-on-diagram](https://github.com/modjolt/chartdb-table-comments) | Table and column comments written on the ChartDB diagram (and in image exports). | v1.21.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 | **[commitizen](https://github.com/commitizen/cz-cli)** | [hook-first](https://github.com/modjolt/cz-cli-hook-first) | Run the git pre-commit hook before the commitizen prompt, so a failing hook doesn't discard your message. | v6.1.0 | runs natively | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[cryptii](https://github.com/cryptii/cryptii)** | [base58](https://github.com/modjolt/cryptii-base58) | Base58 and Base58Check encoding in cryptii, with Bitcoin, Flickr, Ripple or custom alphabets. | v4.0.11 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
