@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 45 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 11 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 45 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 12 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -130,7 +130,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [quiet](https://github.com/modjolt/jq-quiet) | jq -q / --quiet, like grep -q: test a value with jq -eq '.key' file.json without printing it. The exit status and error messages stay exactly as without the option. | jq-1.8.2 | runs natively | not checked yet | **ready**: Mac | [jq#1225](https://github.com/jqlang/jq/issues/1225) |
+| [quiet](https://github.com/modjolt/jq-quiet) | jq -q / --quiet, like grep -q: test a value with jq -eq '.key' file.json without printing it. The exit status and error messages stay exactly as without the option. | jq-1.8.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/jq-quiet/releases/latest) | [jq#1225](https://github.com/jqlang/jq/issues/1225) ([answer](https://github.com/jqlang/jq/issues/1225#issuecomment-7839089137)) |
 
 **json-server** &nbsp;<sub>[typicode/json-server](https://github.com/typicode/json-server) · 1 mod</sub>
 
