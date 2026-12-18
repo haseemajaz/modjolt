@@ -140,7 +140,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 |---|---|---|---|---|---|---|
 | [curl-command](https://github.com/modjolt/httpie-to-curl) | Add --curl to any HTTPie command and it prints the same request as a curl command, with logins, saved sessions, forms and files. | 3.2.4 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/httpie-to-curl/releases/latest) | [cli#325](https://github.com/httpie/cli/issues/325) ([answer](https://github.com/httpie/cli/issues/325#issuecomment-7819158631)) |
 
-**jest** &nbsp;<sub>[jestjs/jest](https://github.com/jestjs/jest) · 1 mod</sub>
+**Jest** &nbsp;<sub>[jestjs/jest](https://github.com/jestjs/jest) · 1 mod</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
