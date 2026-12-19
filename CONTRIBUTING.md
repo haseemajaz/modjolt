@@ -23,7 +23,7 @@ On Windows the full test suite does not run yet: say so in the pull request, and
 2. Send the pull request. You usually hear back the same day.
 3. When it is merged, your name goes in the README and in the notes of the next release.
 
-If ModJolt looks useful to you, [star it](https://github.com/modjolt/modjolt). It helps the next contributor find it. Pull requests are judged the same either way.
+Every merged pull request puts your name on the [Contributors line](README.md) in the README, the same day. If ModJolt looks useful to you, [star it](https://github.com/modjolt/modjolt). It helps the next contributor find it. Pull requests are judged the same either way.
 
 - **Bugs**: open an issue with what you ran, what you expected and what happened (`modjolt status` output and the relevant `.apex/logs/` file help). Security problems: see [SECURITY.md](SECURITY.md), never a public issue.
 - **Code**: plain Node.js (20+), no dependencies. Run `npm test` before sending (it needs git with a user name and email, and `expect` at /usr/bin/expect; on Linux also bubblewrap, and optionally Go, cargo, uv and a non-snap Chromium, whose tests are skipped or fail closed without them). Every fix comes with a test that fails without it. Never weaken a test to make it pass.
