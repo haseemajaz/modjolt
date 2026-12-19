@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 61 mods for 37 apps ↓](#the-catalog)**
+**[See all 62 mods for 37 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**60 of 61 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**61 of 62 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -223,7 +223,8 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [toolbar](https://github.com/modjolt/vscode-toolbar) | A toolbar below the title bar with buttons for any commands, with their own icons, ones you pick, or text; set in workbench.toolbar.items. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-toolbar/releases/latest) |
 |  | [tab-stacks](https://github.com/modjolt/vscode-tab-stacks) | Grouped tabs in the tab bar: a name and a colour, collapse to the name and expand, kept per workspace. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-tab-stacks/releases/latest) |
 |  | [parameter-hints-below](https://github.com/modjolt/vscode-parameter-hints-below) | Parameter hints below the cursor, so the code above stays in view: editor.parameterHints.position. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-parameter-hints-below/releases/latest) |
-|  | [find-widget-font](https://github.com/modjolt/vscode-find-widget-font) | A font size and font for the Find and Replace boxes, which grow to fit: editor.find.fontSize, editor.find.fontFamily. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
+|  | [find-widget-font](https://github.com/modjolt/vscode-find-widget-font) | A font size and font for the Find and Replace boxes, which grow to fit: editor.find.fontSize, editor.find.fontFamily. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-find-widget-font/releases/latest) |
+|  | [auto-closing-pairs](https://github.com/modjolt/vscode-auto-closing-pairs) | Choose, per language, which pairs close as you type and wrap a selection, such as backticks and asterisks in Markdown: editor.language.autoClosingPairs. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
 | **[Excalidraw](https://github.com/excalidraw/excalidraw)** | [dot-grid](https://github.com/modjolt/excalidraw-dot-grid) | Dot-grid paper instead of grid lines, switchable from Excalidraw's own menu. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [iso-dot-grid](https://github.com/modjolt/excalidraw-isometric-grid) | Isometric dot paper for sketching 3D boxes and isometric diagrams. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [arrowhead-size](https://github.com/modjolt/excalidraw-arrowhead-size) | Small / Medium / Large arrowheads per arrow, from the properties panel; Medium is stock; saved in the drawing. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
