@@ -41,7 +41,7 @@ For someone else's mod the install runs in two isolated steps (a download that r
 | Python from other locks (`python-lock`) | uv 0.10.9; Python 3.13 | jrnl v4.6 (`poetry.lock`); aws-sam-cli v1.175.0 (hashed requirements) | real Mac; Debian 13 VM | `1938459`, `99bccb7`; PDM and `pylock.toml`: unit-tested only |
 | Shell, no dependencies | | the test suite's shell apps | every system | |
 | Config overlays (any app's configuration) | git 2.47.3, tmux 3.5a, cargo 1.85.1 | `examples/config-overlays/demo.sh` | Debian 13 VM | `079fcd5`, `bee9fd5` (E36: plan approval) |
-| Omarchy config overlay, **EXPERIMENTAL** | omarchy-dev 4.0.0 (`f72858e`) and 4.6.0 (`b100d51`), Hyprland 0.57.2 | `examples/omarchy-global-workspaces` | Omarchy `edge` aarch64 VM only | `37afdf9`, `c6574cd` |
+| Omarchy config overlay, **EXPERIMENTAL** | omarchy-dev 4.0.0 (`f72858e`) and 4.6.0 (`b100d51`, `8329a59`, and `9623d41` of 2026-12-19 with ModJolt 0.4.0-rc.6), Hyprland 0.57.2 | `examples/omarchy-global-workspaces` | Omarchy `edge` aarch64 VM only | `37afdf9`, `c6574cd` |
 | Anything else (Ruby, PHP, Java, .NET, `make deps`, unhashed Python) | | not supported: fails closed, naming what is supported | | |
 
 Known limits that apply to every system: Playwright suites do not run under `modjolt test` (it says "no test ran"); a build that writes a generated `package.json` outside a framework's output folder (Paraglide, as in SvelteKit apps such as Hollama) is refused; on macOS, pnpm 12 cannot install isolated (it keeps a lock in `/tmp`, which isolated steps cannot write): use pnpm 10 or 11 (`npm i -g pnpm@10`, then `modjolt config install "pnpm install --frozen-lockfile"`).

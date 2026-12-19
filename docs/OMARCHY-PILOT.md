@@ -55,24 +55,24 @@ Good: `kernel.unprivileged_userns_clone = 1` (or the key is missing), `user.max_
 
 ## 2. Install ModJolt from the official release
 
-Get it only from `https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.2`. If someone sends you a ModJolt link from anywhere else, don't use it.
+Get it only from `https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.6`. If someone sends you a ModJolt link from anywhere else, don't use it.
 
 ```sh
 mkdir -p ~/Downloads/modjolt-release && cd ~/Downloads/modjolt-release
-curl -fLO https://github.com/modjolt/modjolt/releases/download/v0.4.0-rc.2/modjolt-0.4.0-rc.2.tar.gz
-curl -fLO https://github.com/modjolt/modjolt/releases/download/v0.4.0-rc.2/modjolt-0.4.0-rc.2.tar.gz.sha256
+curl -fLO https://github.com/modjolt/modjolt/releases/download/v0.4.0-rc.6/modjolt-0.4.0-rc.6.tar.gz
+curl -fLO https://github.com/modjolt/modjolt/releases/download/v0.4.0-rc.6/modjolt-0.4.0-rc.6.tar.gz.sha256
 
 # 1. the file matches the SHA-256 published with the release
-sha256sum -c modjolt-0.4.0-rc.2.tar.gz.sha256          # must print: modjolt-0.4.0-rc.2.tar.gz: OK
-echo "09773da947a08d640c4d4aff7e0b2ada770cc4765cc15750557ea306b13207db  modjolt-0.4.0-rc.2.tar.gz" | sha256sum -c   # the value in this guide, same result
+sha256sum -c modjolt-0.4.0-rc.6.tar.gz.sha256          # must print: modjolt-0.4.0-rc.6.tar.gz: OK
+echo "a15b365818129fa459bf0d15e0471bbdb9c57fefa7e93e39ca5fa9c74c6d0623  modjolt-0.4.0-rc.6.tar.gz" | sha256sum -c   # the value in this guide, same result
 
 # 2. GitHub's attestations for the release and for this file
-gh release verify v0.4.0-rc.2 -R modjolt/modjolt
-gh release verify-asset v0.4.0-rc.2 modjolt-0.4.0-rc.2.tar.gz -R modjolt/modjolt
+gh release verify v0.4.0-rc.6 -R modjolt/modjolt
+gh release verify-asset v0.4.0-rc.6 modjolt-0.4.0-rc.6.tar.gz -R modjolt/modjolt
 
 # 3. only if all of the above passed
-tar -xzf modjolt-0.4.0-rc.2.tar.gz
-./modjolt-0.4.0-rc.2/install.sh
+tar -xzf modjolt-0.4.0-rc.6.tar.gz
+./modjolt-0.4.0-rc.6/install.sh
 ```
 
 **Stop if any check fails.** An attestation shows the file came from that release. It doesn't prove the code is safe.
@@ -84,7 +84,7 @@ The installer needs no `sudo` and doesn't edit your shell profile. The program g
 
 The uninstaller (step 5) takes these out again. If it says `~/.local/bin` is not on your PATH, add that line to your shell profile yourself, then open a new terminal.
 
-Expected first line: `✓ modjolt 0.4.0-rc.2 installed for <you> in /home/<you>/.local/share/modjolt`. On Node 25 or newer you'll also see a `!` line saying neither Corepack nor yarn was found. That doesn't matter for this pilot.
+Expected first line: `✓ modjolt 0.4.0-rc.6 installed for <you> in /home/<you>/.local/share/modjolt`. On Node 25 or newer you'll also see a `!` line saying neither Corepack nor yarn was found. That doesn't matter for this pilot.
 
 ---
 
@@ -154,7 +154,7 @@ cd ~/modjolt/omarchy
 modjolt update <your full commit or tag>
 ```
 
-We tested path B twice, on edge only: from f72858e to b100d51 (329 commits) and, with this release, to 8329a59 (`omarchy-dev 4.6.0.r9018.g8329a59`, 343 commits). All four checks were green both times. We have not tested it on stable or on your version. If `modjolt update` reports a check that isn't green, your copy stays as it was. Stop there and send us the output.
+We tested path B three times, on edge only: from f72858e to b100d51 (329 commits), to 8329a59 (`omarchy-dev 4.6.0.r9018.g8329a59`, 343 commits) and, with this release on 2026-12-19, to 9623d41 (`omarchy-dev 4.6.0.r9521.g9623d41`, 846 commits, that day's edge). All four checks were green every time. We have not tested it on stable or on your version. If `modjolt update` reports a check that isn't green, your copy stays as it was. Stop there and send us the output.
 
 ### 4.2 Tell ModJolt this copy is configuration
 
@@ -228,7 +228,7 @@ ls ~/.config/hypr/global-workspaces.lua   # "No such file": it is gone
 - **If you edited `global-workspaces.lua` yourself**, undo refuses and changes nothing, so your edit isn't lost. It tells you which file and shows your edit. Move your version out of `~/.config/hypr`, then run `modjolt use --off` again straight away (until then `hyprland.lua` still asks for the file you moved), then `hyprctl reload`.
 - **If an install was interrupted** (crash, power loss, killed terminal), the next `modjolt` command in that folder puts every file back first. `modjolt status` is enough.
 - **Not backed up by ModJolt:** `~/.local/state/omarchy/monitors/workspaces`. The mod deletes it, and Omarchy rebuilds it when it next loads its config without the mod. After undo and reload, your workspaces may be renumbered into per-monitor blocks again, and windows may change workspace numbers. That's Omarchy's normal behaviour coming back.
-- **Remove ModJolt entirely:** `~/.local/share/modjolt/current/install.sh --uninstall` (or `./modjolt-0.4.0-rc.2/install.sh --uninstall`). Run `modjolt use --off` first. The uninstaller removes the program and the agent instructions listed in step 2 (an empty `~/.gemini/GEMINI.md` can remain). It leaves `~/modjolt` (your copy of Omarchy) and `~/.local/state/modjolt` (ModJolt's undo journal) alone; you can delete them yourself.
+- **Remove ModJolt entirely:** `~/.local/share/modjolt/current/install.sh --uninstall` (or `./modjolt-0.4.0-rc.6/install.sh --uninstall`). Run `modjolt use --off` first. The uninstaller removes the program and the agent instructions listed in step 2 (an empty `~/.gemini/GEMINI.md` can remain). It leaves `~/modjolt` (your copy of Omarchy) and `~/.local/state/modjolt` (ModJolt's undo journal) alone; you can delete them yourself.
 
 ---
 
@@ -236,7 +236,7 @@ ls ~/.config/hypr/global-workspaces.lua   # "No such file": it is gone
 
 ModJolt never updates anything in the background. After `omarchy update`:
 
-- `modjolt status` reports the overlay as **NOT verified** on the new version.
+- `modjolt status` reports the mod as **NOT CHECKED** (not checked on this exact code yet).
 - `modjolt use --overlay` refuses and writes nothing.
 - The files that are already installed stay as they are.
 
@@ -247,7 +247,7 @@ You have two choices:
 
 `modjolt update` may also warn that the new version "changes how the app stores its data" and suggest a backup. For Omarchy, those are Omarchy's own migrations, which `omarchy update` has already run on your machine; ModJolt's copy runs nothing of them. If the files on disk are already what the mod writes, `modjolt use --overlay` says `already installed … nothing to write`.
 
-We tested this twice, on edge, in the VM (the second time with this release, to 8329a59).
+We tested this three times, on edge, in the VM (the last time with this release, on 2026-12-19, to 9623d41: the mod's four checks green, then global numbers in the real session and a byte-identical undo).
 
 ---
 
@@ -255,7 +255,7 @@ We tested this twice, on edge, in the VM (the second time with this release, to 
 
 **Verified, in a VM only.** Omarchy edge on aarch64 in QEMU, with Hyprland 0.57.2 and one virtual display plus a virtual second output. In that VM we tested:
 
-- this guide, step by step, with the released ModJolt 0.4.0-rc.2 from a fresh VM (2026-12-13; also with 0.4.0-rc.1 earlier the same day). The two `gh release verify…` commands were run on a Mac, not in the VM;
+- this guide, step by step, with the released ModJolt 0.4.0-rc.6 from a fresh VM (2026-12-19; earlier with 0.4.0-rc.2 and rc.1 on 2026-12-13). The two `gh release verify…` commands were run on a Mac, not in the VM;
 - creating the mod, checking it in the sandbox, and installing it into `~/.config`;
 - the real Hyprland session after `hyprctl reload`: global numbers, no renumbering on unplug and replug, no config errors;
 - undo, byte for byte;
@@ -267,7 +267,7 @@ We tested this twice, on edge, in the VM (the second time with this release, to 
 **Not verified. You would be the first:**
 
 - real hardware of any kind: x86_64, GPUs (Intel, AMD, Nvidia), real monitors and EDID, docks that rename connectors, laptop panels and lid/clamshell, hotplug timing, mirrored outputs, real keyboards;
-- Omarchy's **stable** channel, and every Omarchy version other than edge `f72858e`, `b100d51` and `8329a59`;
+- Omarchy's **stable** channel, and every Omarchy version other than edge `f72858e`, `b100d51`, `8329a59` and `9623d41`;
 - **Hyprland live reload.** In the VM, Hyprland picked up the change by itself as soon as the files were written, both on install and on undo. We haven't seen that on real hardware. In both directions, run `hyprctl reload` or log in again to be sure;
 - the checks don't start a compositor. They run Omarchy's real Lua configuration under a model of Hyprland's API, plus Hyprland's own `--verify-config`. The model matched the real session in the VM, but not on hardware;
 - a full `omarchy update` on a normal disk (the VM needed `OMARCHY_UPDATE_FORCE=1` because of low disk space).
