@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 64 mods for 37 apps ↓](#the-catalog)**
+**[See all 65 mods for 37 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**All 64 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 31 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**64 of 65 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -227,6 +227,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [auto-closing-pairs](https://github.com/modjolt/vscode-auto-closing-pairs) | Choose, per language, which pairs close as you type and wrap a selection, such as backticks and asterisks in Markdown: editor.language.autoClosingPairs. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-auto-closing-pairs/releases/latest) |
 |  | [workspace-folder-colors](https://github.com/modjolt/vscode-workspace-folder-colors) | A colour for each folder of a multi-root workspace, tinting its rows in the Explorer and its tabs: workbench.workspaceFolderColors. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-workspace-folder-colors/releases/latest) |
 |  | [task-env-file](https://github.com/modjolt/vscode-task-env-file) | An envFile option for tasks in tasks.json, like launch.json has: the task gets the variables of a .env file. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-task-env-file/releases/latest) |
+|  | [whitespace-selection-trailing](https://github.com/modjolt/vscode-whitespace-selection-trailing) | Whitespace shown in the selection and at the ends of lines, both at once: editor.renderWhitespace "selectionAndTrailing". | 1.151.0 | runs; its checks do not | not checked yet | waiting |
 | **[Excalidraw](https://github.com/excalidraw/excalidraw)** | [dot-grid](https://github.com/modjolt/excalidraw-dot-grid) | Dot-grid paper instead of grid lines, switchable from Excalidraw's own menu. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [iso-dot-grid](https://github.com/modjolt/excalidraw-isometric-grid) | Isometric dot paper for sketching 3D boxes and isometric diagrams. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [arrowhead-size](https://github.com/modjolt/excalidraw-arrowhead-size) | Small / Medium / Large arrowheads per arrow, from the properties panel; Medium is stock; saved in the drawing. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |

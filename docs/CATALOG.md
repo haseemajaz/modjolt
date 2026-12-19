@@ -1,12 +1,12 @@
 # The ModJolt catalog
 
-64 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+65 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 64 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 31 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**64 of 65 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
-**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 17 mods</sub>
+**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 18 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [auto-closing-pairs](https://github.com/modjolt/vscode-auto-closing-pairs) | Choose, per language, which pairs close as you type and wrap a selection, such as backticks and asterisks in Markdown: editor.language.autoClosingPairs. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-auto-closing-pairs/releases/latest) | [vscode#38352](https://github.com/microsoft/vscode/issues/38352) |
 | [workspace-folder-colors](https://github.com/modjolt/vscode-workspace-folder-colors) | A colour for each folder of a multi-root workspace, tinting its rows in the Explorer and its tabs: workbench.workspaceFolderColors. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-workspace-folder-colors/releases/latest) | [vscode#31308](https://github.com/microsoft/vscode/issues/31308) |
 | [task-env-file](https://github.com/modjolt/vscode-task-env-file) | An envFile option for tasks in tasks.json, like launch.json has: the task gets the variables of a .env file. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-task-env-file/releases/latest) | [vscode#36769](https://github.com/microsoft/vscode/issues/36769) |
+| [whitespace-selection-trailing](https://github.com/modjolt/vscode-whitespace-selection-trailing) | Whitespace shown in the selection and at the ends of lines, both at once: editor.renderWhitespace "selectionAndTrailing". | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#106697](https://github.com/microsoft/vscode/issues/106697) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
