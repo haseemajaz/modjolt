@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 56 mods for 37 apps ↓](#the-catalog)**
+**[See all 57 mods for 37 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**54 of 56 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
+**54 of 57 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 3 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -219,6 +219,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [macro-recording](https://github.com/modjolt/vscode-macro-recording) | Keyboard macros in VS Code, as in Emacs: Ctrl/Cmd+Shift+Alt+R records what you type and the shortcuts you press in the editor, the same keys stop it, Ctrl/Cmd+Shift+Alt+P plays it, and Macro: Play Repeatedly plays it N times. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-macro-recording/releases/latest) |
 |  | [settings-extends](https://github.com/modjolt/vscode-settings-extends) | "extends" in VS Code's settings.json: user or folder settings extend one or more shared settings files, which apply first; the file's own settings override them, [language] blocks merge, changes apply live. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
 |  | [sidebar-autohide](https://github.com/modjolt/vscode-sidebar-autohide) | A primary side bar that hides itself: it opens over the editor (the code does not move) when the pointer rests on the activity bar or a view opens, and hides when you go back to the editor. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
+|  | [statusbar-order](https://github.com/modjolt/vscode-statusbar-order) | Drag status bar items with the mouse to another place, on either side; the order is kept in workbench.statusBar.itemOrder and can be written by hand. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
 | **[Excalidraw](https://github.com/excalidraw/excalidraw)** | [dot-grid](https://github.com/modjolt/excalidraw-dot-grid) | Dot-grid paper instead of grid lines, switchable from Excalidraw's own menu. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [iso-dot-grid](https://github.com/modjolt/excalidraw-isometric-grid) | Isometric dot paper for sketching 3D boxes and isometric diagrams. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [arrowhead-size](https://github.com/modjolt/excalidraw-arrowhead-size) | Small / Medium / Large arrowheads per arrow, from the properties panel; Medium is stock; saved in the drawing. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
