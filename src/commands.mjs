@@ -847,6 +847,10 @@ export async function config(a, out) {
   if (!key) return describeCommands(cfg, out);
   if (key === 'overlay' || key === 'overlay-file' || key === 'version') { configOverlay(root, cfg, key, val, a, out); saveCfg(root, cfg); return; }
   if (!Object.keys(COMMAND_USES).includes(key)) throw new ApexError('Usage: modjolt config <install|build|test|run> "<command>"   (config overlays: modjolt config overlay <folder or file> <~/folder or file>; modjolt config overlay-file <path> <strategy>; modjolt config version "<command>" [--match "<pattern>"] | --pin)');
+  if (val.length === 0) {
+    out.lines.push(`${key}: ${cfg.commands[key] || '(none)'}`);
+    return;
+  }
   cfg.commands[key] = val.join(' ').trim() || undefined;
   saveCfg(root, cfg);
   if (key === 'build') fs.rmSync(path.join(adir(root), 'cache.json'), { force: true }); // results of the old build say nothing about the new one
