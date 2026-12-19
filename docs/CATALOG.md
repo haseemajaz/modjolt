@@ -91,7 +91,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
-| [history-graph](https://github.com/modjolt/desktop-history-graph) | A commit graph beside the commits in GitHub Desktop's History: a lane for the main line, a lane and colour for each branch, a line from every commit to its parents. A setting in Appearance turns it off. | release-4.0.1 | runs natively | known issue | **ready**: Mac, and a [download](https://github.com/modjolt/desktop-history-graph/releases/latest) | [desktop#9452](https://github.com/desktop/desktop/issues/9452) |
+| [history-graph](https://github.com/modjolt/desktop-history-graph) | A commit graph beside the commits in GitHub Desktop's History: a lane for the main line, a lane and colour for each branch, a line from every commit to its parents. A setting in Appearance turns it off. | release-4.0.1 | runs natively | known issue | **ready**: Mac, and a [download](https://github.com/modjolt/desktop-history-graph/releases/latest) | [desktop#9452](https://github.com/desktop/desktop/issues/9452) ([answer](https://github.com/desktop/desktop/issues/9452#issuecomment-7864548840)) |
 
 **Docusaurus** &nbsp;<sub>[facebook/docusaurus](https://github.com/facebook/docusaurus) · 1 mod</sub>
 
