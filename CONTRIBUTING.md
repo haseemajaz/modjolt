@@ -10,7 +10,8 @@ Looking for somewhere to start? The [good first issues](https://github.com/modjo
 |---|---|
 | Write JavaScript | [Good first issues](https://github.com/modjolt/modjolt/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) nobody has taken yet |
 | Have Windows | [The Windows plan](https://github.com/modjolt/modjolt/issues/18). Running one command and posting what it says is already a big help |
-| Know PHP, C#, Java or another language | [Add it](https://github.com/modjolt/modjolt/labels/new-language). One small entry and one test, with Ruby as the example |
+| Know PHP, C#, Java, Swift or another language | [Add it](https://github.com/modjolt/modjolt/labels/new-language). One small entry and one test, with Ruby as the example |
+| Use Omarchy | [Tell us which change you redo after every update](https://github.com/modjolt/modjolt/issues/37), no code |
 | Speak another language | [Translate the quick start](https://github.com/modjolt/modjolt/issues/24) |
 | Want to help without code | [No-code tasks](https://github.com/modjolt/modjolt/labels/no-code): try something and say how it went |
 | Want a project of your own | [Wanted mods](https://github.com/modjolt/modjolt/labels/community-mod): features people asked for in apps they use. The mod lives in your own repository, and the catalog links to it |
