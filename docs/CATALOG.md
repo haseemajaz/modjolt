@@ -1,12 +1,12 @@
 # The ModJolt catalog
 
-54 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+55 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 54 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 21 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**54 of 55 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
-**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 7 mods</sub>
+**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 8 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [activity-icon-size](https://github.com/modjolt/vscode-activity-bar-icon-size) | A setting for the size of VS Code's Activity Bar icons, workbench.activityBar.iconSize (12 to 48 px): make them bigger or smaller, with the bar growing to fit, live. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-activity-bar-icon-size/releases/latest) | [vscode#129771](https://github.com/microsoft/vscode/issues/129771) |
 | [vertical-tabs](https://github.com/modjolt/vscode-vertical-tabs) | Vertical tabs in VS Code: workbench.editor.verticalTabs shows each editor group's tabs in a column on its left, with file icons, the active, preview and unsaved state, close by button or middle click, and a width setting. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-vertical-tabs/releases/latest) | [vscode#108264](https://github.com/microsoft/vscode/issues/108264) |
 | [macro-recording](https://github.com/modjolt/vscode-macro-recording) | Keyboard macros in VS Code, as in Emacs: Ctrl/Cmd+Shift+Alt+R records what you type and the shortcuts you press in the editor, the same keys stop it, Ctrl/Cmd+Shift+Alt+P plays it, and Macro: Play Repeatedly plays it N times. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-macro-recording/releases/latest) | [vscode#4490](https://github.com/microsoft/vscode/issues/4490) |
+| [settings-extends](https://github.com/modjolt/vscode-settings-extends) | "extends" in VS Code's settings.json: user or folder settings extend one or more shared settings files, which apply first; the file's own settings override them, [language] blocks merge, changes apply live. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#15909](https://github.com/microsoft/vscode/issues/15909) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 

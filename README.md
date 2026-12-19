@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 54 mods for 37 apps ↓](#the-catalog)**
+**[See all 55 mods for 37 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**All 54 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 21 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**54 of 55 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -217,6 +217,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 |  | [activity-icon-size](https://github.com/modjolt/vscode-activity-bar-icon-size) | A setting for the size of VS Code's Activity Bar icons, workbench.activityBar.iconSize (12 to 48 px): make them bigger or smaller, with the bar growing to fit, live. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-activity-bar-icon-size/releases/latest) |
 |  | [vertical-tabs](https://github.com/modjolt/vscode-vertical-tabs) | Vertical tabs in VS Code: workbench.editor.verticalTabs shows each editor group's tabs in a column on its left, with file icons, the active, preview and unsaved state, close by button or middle click, and a width setting. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-vertical-tabs/releases/latest) |
 |  | [macro-recording](https://github.com/modjolt/vscode-macro-recording) | Keyboard macros in VS Code, as in Emacs: Ctrl/Cmd+Shift+Alt+R records what you type and the shortcuts you press in the editor, the same keys stop it, Ctrl/Cmd+Shift+Alt+P plays it, and Macro: Play Repeatedly plays it N times. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-macro-recording/releases/latest) |
+|  | [settings-extends](https://github.com/modjolt/vscode-settings-extends) | "extends" in VS Code's settings.json: user or folder settings extend one or more shared settings files, which apply first; the file's own settings override them, [language] blocks merge, changes apply live. | 1.151.0 | runs; its checks do not | not checked yet | waiting |
 | **[Excalidraw](https://github.com/excalidraw/excalidraw)** | [dot-grid](https://github.com/modjolt/excalidraw-dot-grid) | Dot-grid paper instead of grid lines, switchable from Excalidraw's own menu. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [iso-dot-grid](https://github.com/modjolt/excalidraw-isometric-grid) | Isometric dot paper for sketching 3D boxes and isometric diagrams. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [arrowhead-size](https://github.com/modjolt/excalidraw-arrowhead-size) | Small / Medium / Large arrowheads per arrow, from the properties panel; Medium is stock; saved in the drawing. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
