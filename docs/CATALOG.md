@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**57 of 58 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**All 58 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 25 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 11 mods</sub>
 
@@ -20,7 +20,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [settings-extends](https://github.com/modjolt/vscode-settings-extends) | "extends" in VS Code's settings.json: user or folder settings extend one or more shared settings files, which apply first; the file's own settings override them, [language] blocks merge, changes apply live. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-settings-extends/releases/latest) | [vscode#15909](https://github.com/microsoft/vscode/issues/15909) |
 | [sidebar-autohide](https://github.com/modjolt/vscode-sidebar-autohide) | A primary side bar that hides itself: it opens over the editor (the code does not move) when the pointer rests on the activity bar or a view opens, and hides when you go back to the editor. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-sidebar-autohide/releases/latest) | [vscode#3742](https://github.com/microsoft/vscode/issues/3742) |
 | [statusbar-order](https://github.com/modjolt/vscode-statusbar-order) | Drag status bar items with the mouse to another place, on either side; the order is kept in workbench.statusBar.itemOrder and can be written by hand. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-statusbar-order/releases/latest) | [vscode#35744](https://github.com/microsoft/vscode/issues/35744) |
-| [toolbar](https://github.com/modjolt/vscode-toolbar) | A toolbar below the title bar with buttons for any commands, with their own icons, ones you pick, or text; set in workbench.toolbar.items. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#41309](https://github.com/microsoft/vscode/issues/41309) |
+| [toolbar](https://github.com/modjolt/vscode-toolbar) | A toolbar below the title bar with buttons for any commands, with their own icons, ones you pick, or text; set in workbench.toolbar.items. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-toolbar/releases/latest) | [vscode#41309](https://github.com/microsoft/vscode/issues/41309) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
