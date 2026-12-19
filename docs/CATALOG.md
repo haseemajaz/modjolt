@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-51 official mods for 36 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+52 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 51 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 18 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**All 52 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 19 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
@@ -86,6 +86,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [base58](https://github.com/modjolt/cryptii-base58) | Base58 and Base58Check encoding in cryptii, with Bitcoin, Flickr, Ripple or custom alphabets. | v4.0.11 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux | [cryptii#96](https://github.com/cryptii/cryptii/issues/96) ([answer](https://github.com/cryptii/cryptii/issues/96#issuecomment-7667970796)) |
+
+**desktop** &nbsp;<sub>[desktop/desktop](https://github.com/desktop/desktop) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [history-graph](https://github.com/modjolt/desktop-history-graph) | A commit graph beside the commits in GitHub Desktop's History: a lane for the main line, a lane and colour for each branch, a line from every commit to its parents. A setting in Appearance turns it off. | release-4.0.1 | runs natively | known issue | **ready**: Mac, and a [download](https://github.com/modjolt/desktop-history-graph/releases/latest) | [desktop#9452](https://github.com/desktop/desktop/issues/9452) |
 
 **Docusaurus** &nbsp;<sub>[facebook/docusaurus](https://github.com/facebook/docusaurus) · 1 mod</sub>
 
