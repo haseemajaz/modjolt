@@ -1,12 +1,12 @@
 # The ModJolt catalog
 
-62 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+63 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**All 62 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM, and 29 of them also as a ready download for Linux, Windows and Mac. The table says where each one runs.
+**62 of 63 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
-**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 15 mods</sub>
+**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 16 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [parameter-hints-below](https://github.com/modjolt/vscode-parameter-hints-below) | Parameter hints below the cursor, so the code above stays in view: editor.parameterHints.position. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-parameter-hints-below/releases/latest) | [vscode#33752](https://github.com/microsoft/vscode/issues/33752) |
 | [find-widget-font](https://github.com/modjolt/vscode-find-widget-font) | A font size and font for the Find and Replace boxes, which grow to fit: editor.find.fontSize, editor.find.fontFamily. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-find-widget-font/releases/latest) | [vscode#101064](https://github.com/microsoft/vscode/issues/101064) |
 | [auto-closing-pairs](https://github.com/modjolt/vscode-auto-closing-pairs) | Choose, per language, which pairs close as you type and wrap a selection, such as backticks and asterisks in Markdown: editor.language.autoClosingPairs. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-auto-closing-pairs/releases/latest) | [vscode#38352](https://github.com/microsoft/vscode/issues/38352) |
+| [workspace-folder-colors](https://github.com/modjolt/vscode-workspace-folder-colors) | A colour for each folder of a multi-root workspace, tinting its rows in the Explorer and its tabs: workbench.workspaceFolderColors. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#31308](https://github.com/microsoft/vscode/issues/31308) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
