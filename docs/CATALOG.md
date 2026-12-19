@@ -1,12 +1,12 @@
 # The ModJolt catalog
 
-59 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+60 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**58 of 59 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**58 of 60 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
 
-**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 12 mods</sub>
+**VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 13 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [statusbar-order](https://github.com/modjolt/vscode-statusbar-order) | Drag status bar items with the mouse to another place, on either side; the order is kept in workbench.statusBar.itemOrder and can be written by hand. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-statusbar-order/releases/latest) | [vscode#35744](https://github.com/microsoft/vscode/issues/35744) |
 | [toolbar](https://github.com/modjolt/vscode-toolbar) | A toolbar below the title bar with buttons for any commands, with their own icons, ones you pick, or text; set in workbench.toolbar.items. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-toolbar/releases/latest) | [vscode#41309](https://github.com/microsoft/vscode/issues/41309) |
 | [tab-stacks](https://github.com/modjolt/vscode-tab-stacks) | Grouped tabs in the tab bar: a name and a colour, collapse to the name and expand, kept per workspace. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#100335](https://github.com/microsoft/vscode/issues/100335) |
+| [parameter-hints-below](https://github.com/modjolt/vscode-parameter-hints-below) | Parameter hints below the cursor, so the code above stays in view: editor.parameterHints.position. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#33752](https://github.com/microsoft/vscode/issues/33752) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
 
