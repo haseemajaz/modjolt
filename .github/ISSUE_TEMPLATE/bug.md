@@ -10,6 +10,6 @@ labels: bug
 
 **What happened** (the message ModJolt printed; `modjolt status` output helps):
 
-**Your setup:** macOS version, Mac (Apple silicon or Intel), Node.js version (`node --version`), ModJolt version (`modjolt --version`), agent (for example Claude Code and its version).
+**Your setup:** system (macOS version and Apple silicon or Intel, or Linux distribution), Node.js version (`node --version`), ModJolt version (`modjolt --version`), agent (for example Claude Code and its version).
 
 Do not include passwords, tokens, private file contents or paths you would rather not share. Security problems: see SECURITY.md, never a public issue.

@@ -1,5 +1,14 @@
 # Upgrading, rolling back and uninstalling
 
+
+## From 0.4.0-rc.6 to 0.4.0-rc.7
+
+- **Update the plugin:** in Claude Code, `/plugin` → modjolt → update (or reinstall with `/plugin install modjolt --marketplace modjolt/modjolt`). Your app copies and mods are not touched.
+- **New:** `/modjolt:try` and `/modjolt:make`; `modjolt card`; `modjolt status` says when an app has a new release.
+- **Approvals:** official mods (in the catalog, at a pinned commit) are approved in a ModJolt window on a Mac; every other mod still in your own Terminal. `MODJOLT_NO_WINDOW=1` always uses the Terminal.
+- **The new-release check** reads the app's public tags at most once a day; `MODJOLT_NO_UPDATE_CHECK=1` turns it off.
+- `/modjolt:try-pyenv` is gone: `/modjolt:try pyenv pyproject` does the same.
+
 ## From 0.4.0-rc.5 to 0.4.0-rc.6
 
 In Claude Code, update the marketplace and the plugin (`/plugin`, then Marketplaces, then update `modjolt`). Nothing in your mods changes.
