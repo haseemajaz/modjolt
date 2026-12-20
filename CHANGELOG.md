@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0-rc.7 (not yet published)
+## 0.4.0-rc.7 (2026-12-20)
 
 A first mod in minutes, a result you can see, and an update you notice.
 
