@@ -81,6 +81,8 @@ Claude looks for a ready mod first. If there is none, it makes the change and th
 
 Features people asked for, often for years, ready to use. Most need nothing installed first.
 
+**Newest, in [modjolt/mods](https://github.com/modjolt/mods):** [`docker push` with several images in one command](https://github.com/modjolt/mods/tree/main/docker-push-many) ([docker/cli#267](https://github.com/docker/cli/issues/267), 496 votes, open since 2017).
+
 <p align="center">
   <img src="docs/brand/landing/mods-for-any-repo.png" alt="Mods for any GitHub repo, even the features people waited years for: TypeScript's @ts-ignore for blocks (open since 2017, 1,829 thumbs-up), VS Code's enable and disable extensions from a config file (open since 2017, 848 thumbs-up) and Nginx Proxy Manager's backup from the web UI (open since 2019, 127 thumbs-up), each with a screenshot of it working" width="100%">
 </p>
