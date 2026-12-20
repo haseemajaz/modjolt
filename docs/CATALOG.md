@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-67 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+68 official mods for 37 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**66 of 67 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**66 of 68 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
 
 **VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 20 mods</sub>
 
@@ -31,7 +31,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [suggest-min-word-length](https://github.com/modjolt/vscode-suggest-min-word-length) | Suggestions only after a few typed characters: editor.suggest.minWordLength. Ctrl+Space still shows them at once. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-suggest-min-word-length/releases/latest) | [vscode#204535](https://github.com/microsoft/vscode/issues/204535) |
 | [command-center-width](https://github.com/modjolt/vscode-command-center-width) | A width setting for the Command Center in the title bar, so a long window title fits: window.commandCenterWidth. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#174616](https://github.com/microsoft/vscode/issues/174616) |
 
-**Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 6 mods</sub>
+**Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 7 mods</sub>
 
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [paste-table](https://github.com/modjolt/excalidraw-paste-table) | Paste cells copied from a spreadsheet (Google Sheets, Excel) as a grouped hand-drawn table; chart pasting, text and elements unchanged. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux | [excalidraw#3762](https://github.com/excalidraw/excalidraw/issues/3762) ([answer](https://github.com/excalidraw/excalidraw/issues/3762#issuecomment-7650276464)), [excalidraw#4847](https://github.com/excalidraw/excalidraw/issues/4847) ([answer](https://github.com/excalidraw/excalidraw/issues/4847#issuecomment-7802689017)) |
 | [corner-roundness](https://github.com/modjolt/excalidraw-corner-radius) | Small, medium or large corner radius for round rectangles, per rectangle. | v0.18.1 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux | [excalidraw#3600](https://github.com/excalidraw/excalidraw/issues/3600) ([answer](https://github.com/excalidraw/excalidraw/issues/3600#issuecomment-7650337046)) |
 | [gravity](https://github.com/modjolt/excalidraw-gravity) | Drawings obey gravity: shapes fall and stack, arrows hang like ropes, locked shapes hold still, and undo puts it all back. | v0.18.1 | runs; its checks do not | not checked yet | **ready**: Mac | — |
+| [pen-side-button-eraser](https://github.com/modjolt/excalidraw-pen-side-button) | Hold a pen's side button to erase in Excalidraw, let go to get your tool back. | v0.18.1 | not checked yet | not checked yet | waiting | [excalidraw#5166](https://github.com/excalidraw/excalidraw/issues/5166) |
 
 **Swagger UI** &nbsp;<sub>[swagger-api/swagger-ui](https://github.com/swagger-api/swagger-ui) · 5 mods</sub>
 
