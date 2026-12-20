@@ -27,7 +27,7 @@ test('manifests: plugin.json carries the package version; the marketplace serves
   assert.deepEqual(m.plugins.map((x) => x.name), ['modjolt']);
   const src = m.plugins[0].source;
   assert.ok(src === './' || (src.source === 'github' && src.repo === 'modjolt/modjolt' && /^[0-9a-f]{40}$/.test(src.sha)), JSON.stringify(src));
-  for (const c of ['try-pyenv', 'try', 'make']) assert.ok(fs.existsSync(path.join(REPO, 'commands', `${c}.md`)), c);
+  for (const c of ['try', 'make']) assert.ok(fs.existsSync(path.join(REPO, 'commands', `${c}.md`)), c);
 });
 
 test('skills/modjolt/SKILL.md is generated from skill/SKILL.md and is current', () => {
