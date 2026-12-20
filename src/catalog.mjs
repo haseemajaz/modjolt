@@ -21,6 +21,12 @@ export const pinOf = (m) => (Array.isArray(m.pins) ? m.pins.find((p) => p && p.s
 /** The exact address `modjolt import` takes: the repository, pinned to the commit, and the mod's folder. */
 export const refOf = (m) => `https://github.com/${m.repo}/tree/${pinOf(m).commit}/${m.path}`.replace(/\/$/, '');
 
+/** Whether this exact address is an official mod: its catalog entry, at one of its pinned commits (any pin). */
+export function officialSource(src, mods = catalogMods()) {
+  if (typeof src !== 'string') return false;
+  return mods.some((m) => (m.pins || []).some((p) => p && /^[0-9a-f]{40}$/.test(p.commit || '') && `https://github.com/${m.repo}/tree/${p.commit}/${m.path}`.replace(/\/$/, '') === src));
+}
+
 const OS = process.platform === 'darwin' ? 'macos' : process.platform === 'linux' ? 'linux' : process.platform;
 const OS_NAME = { macos: 'macOS', linux: 'Linux' }[OS] || OS;
 

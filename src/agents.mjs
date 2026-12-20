@@ -6,7 +6,7 @@ import { noSandboxWhy, sandboxKind } from './sandbox.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { git, run, shell } from './util.mjs';
+import { ApexError, git, run, shell } from './util.mjs';
 import { BRAND } from './brand.mjs';
 import { apexHome, legacyHomes } from './project.mjs';
 
@@ -251,8 +251,12 @@ function claudeSkill(name = BRAND.skill) {
   return path.join(base, 'skills', name, 'SKILL.md');
 }
 
+const GUIDE_TOPICS = { sharing: 'guide-sharing.md', overlays: 'guide-overlays.md' };
 export async function guide(a, out) {
-  out.lines.push(guideText());
+  const topic = a._[0];
+  if (!topic) { out.lines.push(guideText()); return; }
+  if (!GUIDE_TOPICS[topic]) throw new ApexError(`No guide named "${topic}".`, `${BRAND.command} guide   or   ${BRAND.command} guide ${Object.keys(GUIDE_TOPICS).join(' | ')}`);
+  out.lines.push(fs.readFileSync(path.resolve(here, '..', 'skill', GUIDE_TOPICS[topic]), 'utf8').replaceAll('{{APEX}}', apexCommand()));
 }
 
 /** App folders in use: the current one and, if it exists, the one versions before the rename used. */

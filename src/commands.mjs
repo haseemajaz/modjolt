@@ -71,13 +71,31 @@ async function resolveTarget(target) {
 
 // stable releases, newest first (for "the version before this one")
 // (compared by number: git's own ordering puts every "v1.x" above "3.x" when a project dropped the "v")
-export const releases = (root, n = 6) => {
-  const stable = (t) => /^v?\d+(\.\d+){1,3}$/.test(t) || /^v?[12]\d{3}\.(?:0?[1-9]|1[0-2])\.(?:0?[1-9]|[12]\d|3[01])-[0-9a-f]{7,40}$/.test(t);
-  // Date-based releases compare by date; the commit identifies the build.
-  const num = (t) => t.replace(/^v/, '').split('-')[0].split('.').map(Number);
-  const cmp = (a, b) => { const x = num(a); const y = num(b); for (let i = 0; i < 4; i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
-  return git(root, ['tag'], { ok: true }).out.split('\n').map((t) => t.trim()).filter(stable).sort(cmp).slice(0, n);
-};
+const stableTag = (t) => /^v?\d+(\.\d+){1,3}$/.test(t) || /^v?[12]\d{3}\.(?:0?[1-9]|1[0-2])\.(?:0?[1-9]|[12]\d|3[01])-[0-9a-f]{7,40}$/.test(t);
+// Date-based releases compare by date; the commit identifies the build.
+const tagNum = (t) => t.replace(/^v/, '').split('-')[0].split('.').map(Number);
+const newestFirst = (a, b) => { const x = tagNum(a); const y = tagNum(b); for (let i = 0; i < 4; i++) { const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
+export const releases = (root, n = 6) => git(root, ['tag'], { ok: true }).out.split('\n').map((t) => t.trim()).filter(stableTag).sort(newestFirst).slice(0, n);
+
+/**
+ * A newer stable release of the app, or null: read from the app's public tags (git ls-remote, nothing is
+ * downloaded or sent but the request itself), at most once a day per copy. MODJOLT_NO_UPDATE_CHECK=1 turns it off.
+ */
+export function newerRelease(root, cfg) {
+  if (process.env.MODJOLT_NO_UPDATE_CHECK === '1' || !stableTag(cfg.base?.ref || '')) return null;
+  const url = cfg.upstream?.url || '';
+  if (!/^https:\/\//.test(url) && process.env.MODJOLT_UPDATE_CHECK_ANY !== '1') return null;
+  const file = path.join(adir(root), 'tmp', 'upstream-check.json');
+  let seen = readJson(file, null);
+  if (!seen || seen.url !== url || Date.now() - (seen.at || 0) > 24 * 3600 * 1000) {
+    const r = run('git', ['ls-remote', '--tags', '--refs', url], { timeout: 8000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+    if (r.code !== 0) return null;
+    const latest = r.out.split('\n').map((l) => (l.split('\trefs/tags/')[1] || '').trim()).filter(stableTag).sort(newestFirst)[0] || null;
+    seen = { url, at: Date.now(), latest };
+    try { fs.mkdirSync(path.dirname(file), { recursive: true }); writeJson(file, seen); } catch { /* a read-only copy: no cache */ }
+  }
+  return seen.latest && newestFirst(seen.latest, cfg.base.ref) < 0 ? seen.latest : null;
+}
 
 function latestRelease(root, remote) {
   const tag = releases(root, 1)[0];
@@ -776,6 +794,8 @@ export async function status(a, out) {
     out.lines.push(`  ! this copy is not where your mods are: ${off}. Results of the app or its tests here are not your mods'.`);
     out.next = `run any modjolt command that changes the project (it puts back a copy an interrupted command left elsewhere), or: git checkout ${LIVE}`;
   }
+  const newer = !a.remote && !op ? newerRelease(root, cfg) : null;
+  if (newer) out.lines.push(`  ★ a new release is out: ${newer} (this copy is on ${cfg.base.ref}). modjolt update moves to it and carries every mod, checks re-run.`);
   if (a.remote) {
     git(root, ['fetch', '-q', '--tags', cfg.upstream.remote], { ok: true });
     const latest = latestRelease(root, cfg.upstream.remote);
@@ -825,7 +845,7 @@ export async function status(a, out) {
     out.next = 'modjolt continue   (after fixing; each changed file goes to the mod that owns it)   or   modjolt abort';
   }
   if (!sandboxKind()) out.lines.push(`  note: no sandbox on this machine${noSandboxWhy()}; someone else's mods are refused here (modjolt doctor)`);
-  out.json = { app: cfg.app, base: cfg.base, mods: json, open: cfg.open, op: op ? { type: op.type, phase: op.phase } : null, offLive: off || null };
+  out.json = { app: cfg.app, base: cfg.base, newerRelease: newer, mods: json, open: cfg.open, op: op ? { type: op.type, phase: op.phase } : null, offLive: off || null };
 }
 
 export async function show(a, out) {
@@ -838,6 +858,57 @@ export async function show(a, out) {
   for (const c of mod.checks) out.lines.push(`  check ${c.name}: ${c.run}`);
   out.lines.push(`  files: ${(mod.files || []).join(', ')}`);
   for (const ch of mod.checkChanges || []) out.lines.push(`  check change ${ch.at.slice(0, 10)}: ${ch.reason}`);
+}
+
+/** The three words a person sees for a mod: it works, try it yourself (and why), or it is broken. */
+export function plainState(v) {
+  if (v.status === 'failed') return { word: 'Broken', mark: '✗', why: `fails on this code: ${v.checks.filter((c) => c.result === 'fail').map((c) => c.name).join(', ')}` };
+  if (v.status === 'verified' || v.status === 'vm-verified') return { word: 'Works', mark: '✓', why: v.status === 'vm-verified' ? `checked in ModJolt's Linux VM on ${HERE}` : `checked on ${HERE}${v.date ? `, ${v.date}` : ''}` };
+  const st = v.st;
+  const why = v.status === 'no-checks' ? 'it has no checks'
+    : st.state === 'not-run-here' ? `${st.names.notRun.join(', ')} need${st.names.notRun.length === 1 ? 's' : ''} a browser and did not run on ${HERE}`
+      : st.state === 'partly' ? 'its newest change is not proven by a check'
+        : st.state === 'incomplete' ? `${st.names.unsettled.join(', ')} gave no clear answer`
+          : 'its checks have not run on this exact code yet (modjolt check)';
+  return { word: 'Try it yourself', mark: '•', why };
+}
+
+/** modjolt card [mod]: one short result card a person can read and share. */
+export async function card(a, out) {
+  const root = requireRoot();
+  const cfg = loadCfg(root);
+  const ids = a._[0] ? [checkId(a._[0])] : cfg.order.slice(-1);
+  if (!ids.length) throw new ApexError('No mods in this copy yet.', 'modjolt new <mod-name> "<what it should do>"');
+  const json = [];
+  const newer = newerRelease(root, cfg);
+  for (const id of ids) {
+    const mod = loadMod(root, id);
+    const v = verification(root, mod);
+    const p = plainState(v);
+    const what = readIntent(root, id).split('\n').map((l) => l.trim()).find(Boolean) || id;
+    const proven = v.history.proven.length;
+    const guards = v.history.guards.length;
+    const ev = selectedEvidence(root, id).now.map((e) => path.join(adir(root), 'evidence', id, e.path));
+    const shot = (() => { try { return fs.readdirSync(path.join(adir(root), 'evidence', id)).filter((f) => /\.(png|jpe?g|gif|txt)$/.test(f)).map((f) => path.join(adir(root), 'evidence', id, f)); } catch { return []; } })();
+    const share = mod.origin?.source && /^https:\/\//.test(mod.origin.source) ? mod.origin.source : null;
+    const rows = [
+      `${p.mark} ${p.word}   ${id}  ·  ${cfg.app} ${cfg.base.ref}`,
+      `  ${what.length > 96 ? `${what.slice(0, 93)}...` : what}`,
+      '',
+      `  Proof     ${proven ? `${proven} check${proven === 1 ? '' : 's'} fail without the mod and pass with it` : 'no check proves it yet'}${guards ? `; ${guards} more keep the app's own behaviour` : ''}`,
+      `  Status    ${p.why}`,
+      `  Changes   ${(mod.files || []).length} file${(mod.files || []).length === 1 ? '' : 's'} (modjolt show ${id})`,
+      `  Updates   modjolt update moves the app to its next release, carries this mod and re-runs its checks`,
+    ];
+    if (newer) rows.push(`  ★ New     ${cfg.app} ${newer} is out: modjolt update`);
+    if (share) rows.push(`  Share     ${share}`);
+    for (const f of [...new Set([...ev, ...shot])].slice(0, 3)) rows.push(`  Picture   ${f}`);
+    const w = Math.max(...rows.map((r) => r.length)) + 2;
+    out.lines.push(`┌${'─'.repeat(w)}┐`, ...rows.map((r) => `│ ${r.padEnd(w - 1)}│`), `└${'─'.repeat(w)}┘`);
+    json.push({ id, app: cfg.app, version: cfg.base.ref, state: p.word, why: p.why, what, proven, guards, files: mod.files || [], share, pictures: [...new Set([...ev, ...shot])] });
+  }
+  out.json = { cards: json };
+  out.next = 'show this card to the user as it is; then show the feature itself working (before and after)';
 }
 
 export async function config(a, out) {

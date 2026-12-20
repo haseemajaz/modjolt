@@ -361,6 +361,19 @@ async function finishOp(root, cfg, op, results, out) {
     }
   }
   out.lines.push(`✓ ${op.type} finished in ${secs(Date.now() - op.t0)}: ${op.order.length} mod(s) in place, ${n} check(s) green${op.vm ? ` here, ${Object.values(op.vmSkip || {}).flat().length} in the Linux VM` : ''}${op.notRun ? `, ${Object.values(op.notRun).flat().length} not run on ${HERE}` : ''}.`);
+  if (op.type === 'update' && op.order.length) {
+    // the moment the product exists for: the app moved on, the mods came along
+    const notRun = op.notRun || {};
+    const rows = [`${op.prev?.base?.ref || 'before'} → ${op.base.ref}   ${loadCfg(root).app}`];
+    for (const id of op.order) {
+      const m = loadMod(root, id);
+      const skipped = (notRun[id] || []).length;
+      rows.push(`  ${unsettled.includes(id) ? '•' : skipped ? '•' : '✓'} ${id.padEnd(28)} ${m.checks.length - skipped} check${m.checks.length - skipped === 1 ? '' : 's'} green${skipped ? `, ${skipped} not run on ${HERE}` : ''}${(op.repaired || []).includes(id) ? ', repaired' : ''}`);
+    }
+    rows.push('  The app updated. Your mods came along.');
+    const w = Math.max(...rows.map((r) => r.length)) + 2;
+    out.lines.push(`┌${'─'.repeat(w)}┐`, ...rows.map((r) => `│ ${r.padEnd(w - 1)}│`), `└${'─'.repeat(w)}┘`);
+  }
   { const u = useState(root, loadCfg(root)); if (u?.stale) out.lines.push(`  ! ${u.line}`); }
   if (op.type === 'update' && op.order.length) out.lines.push("  (These are the mods' own checks. The app's own tests are a separate question: modjolt test)");
   out.op = { type: op.type, ms: Date.now() - op.t0, mods: op.order.length, checks: n };

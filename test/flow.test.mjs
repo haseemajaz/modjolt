@@ -92,6 +92,12 @@ test('create: checks proven red→green, guard recognised, tree clean, one commi
   assert.equal(sh(p.root, 'git status --porcelain'), '');
   assert.match(sh(p.root, 'git log --format=%s -1'), /^mod: shout/);
   assert.ok(fs.existsSync(path.join(p.root, '.apex/mods/shout/patch.diff')));
+  // the result card: the plain word, the proof in words, what an update does
+  const c = ok(p.run('card'));
+  assert.match(c.out, /✓ Works\s+shout/);
+  assert.match(c.out, /1 check fail without the mod and pass with it; 1 more keep/);
+  assert.match(c.out, /modjolt update moves the app to its next release/);
+  assert.equal(sh(p.root, 'git status --porcelain'), '', 'card writes nothing');
 });
 
 test('a mod whose checks do not detect it is saved as UNVERIFIED, never as verified', () => {
@@ -102,6 +108,7 @@ test('a mod whose checks do not detect it is saved as UNVERIFIED, never as verif
   const r = ok(p.run('save'));
   assert.match(r.out, /UNVERIFIED/);
   assert.match(ok(p.run('status')).out, /note\s+UNVERIFIED/);
+  assert.match(ok(p.run('card')).out, /• Try it yourself\s+note[\s\S]*no check proves it yet/);
 });
 
 // E56: under heavy load a check's run WITHOUT the mod timed out; save dropped it in silence and said VERIFIED.
@@ -248,9 +255,19 @@ test('mods on mods: dependents protect their base; edit of a lower mod; remove; 
 test('update: clean carry costs no agent work; conflict stops, continue finishes, abort restores', () => {
   const p = project('update');
   addShout(p);
+  // status and the card say a newer release is out (read from the app's tags; off for local paths unless asked)
+  assert.doesNotMatch(ok(p.run('status')).out, /a new release is out/);
+  process.env.MODJOLT_UPDATE_CHECK_ANY = '1';
+  try {
+    assert.match(ok(p.run('status')).out, /★ a new release is out: v2\.0 \(this copy is on v1\.0\)/);
+    assert.match(ok(p.run('card')).out, /★ New\s+\S+ v2\.0 is out: modjolt update/);
+    process.env.MODJOLT_NO_UPDATE_CHECK = '1';
+    assert.doesNotMatch(ok(p.run('status')).out, /a new release is out/);
+  } finally { delete process.env.MODJOLT_UPDATE_CHECK_ANY; delete process.env.MODJOLT_NO_UPDATE_CHECK; }
   // v1.0 → v1.1: upstream touched other lines; the mod carries untouched
   let r = ok(p.run('update', 'v1.1'));
   assert.match(r.out, /update finished.*1 mod\(s\) in place, 2 check\(s\) green/s);
+  assert.match(r.out, /v1\.0 → v1\.1[\s\S]*✓ shout\s+2 checks green[\s\S]*The app updated\. Your mods came along\./);
   assert.match(ok(p.run('status')).out, /version v1\.1/);
   // v1.1 → v2.0: upstream rewrote the lines the mod changed
   r = p.run('update');

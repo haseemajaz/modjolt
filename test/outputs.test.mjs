@@ -318,7 +318,10 @@ test('an isolated install (someone else\'s code is or was in the app) runs the a
     ];
     let ran = 0;
     for (const [pm, cmd, lock, expect] of managers) {
-      if (spawnSync(pm, ['--version']).status !== 0) continue;
+      const ver = spawnSync(pm, ['--version'], { encoding: 'utf8' });
+      if (ver.status !== 0) continue;
+      // documented limit (docs/PLATFORMS.md): on macOS pnpm 12 cannot install isolated (its store lock lives in /tmp)
+      if (pm === 'pnpm' && process.platform === 'darwin' && Number((ver.stdout.match(/^(\d+)/m) || [])[1]) >= 12) continue;
       const root = app(`lifecycle-${pm}`, { 'package.json': pkg + '\n' }, { ignore: 'node_modules/\nran.txt\n' });
       sh(root, `${lock} >/dev/null 2>&1 && git add -A && ${G} commit -qm lock`);
       sb.markUntrusted(root);

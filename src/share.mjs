@@ -13,7 +13,7 @@ import { ApexError, git, listFiles, printable, readJson, run, sha256, writeJson 
 import {
   DEPENDENCY_FILE, ID_RE, adir, apexHome, checkId, findRoot, loadCfg, loadMod, modDir, ownContentHash, readIntent, requireRoot, saveCfg, saveMod, unreviewed,
 } from './project.mjs';
-import { byName, catalogMods, describe as describeCatalogMod, refOf as refOfCatalog } from './catalog.mjs';
+import { byName, catalogMods, describe as describeCatalogMod, officialSource, refOf as refOfCatalog } from './catalog.mjs';
 import { approveStep, isApproved, verification, lockedChanges, modState, overlayPlansWaiting, proofOf, unsettledLines } from './checks.mjs';
 import { IMAGE as VM_IMAGE, LABEL as VM_LABEL, vmReady } from './vm.mjs';
 import { SIMULATION, agentContext, approvalOf, approvedHash, overlayPlanApproved, recordApprovals, recordOverlayPlanApprovals } from './trust.mjs';
@@ -667,7 +667,23 @@ function fetchSource(root, src0) {
     // repository-supplied hooks, filters and submodules never run: plain files only
     const safe = ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'fetch.writeCommitGraph=false', '-c', 'core.symlinks=false', '-c', 'core.hooksPath=/dev/null', '-c', 'protocol.ext.allow=never', '-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.process=', '-c', 'filter.lfs.required=false'];
     let r;
-    if (ref && /^[0-9a-f]{40}$/.test(ref)) {
+    // one mod in a repository of many (modjolt/mods): only that folder's files are downloaded, never the others
+    const onlySub = (spec) => {
+      fs.mkdirSync(dest);
+      run('git', ['init', '-q', dest]);
+      run('git', ['-C', dest, 'remote', 'add', 'origin', url]);
+      run('git', ['-C', dest, 'config', 'remote.origin.promisor', 'true']);
+      run('git', ['-C', dest, 'config', 'remote.origin.partialclonefilter', 'blob:none']);
+      let q = run('git', ['-C', dest, ...safe, 'fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', spec]);
+      if (q.code === 0) q = run('git', ['-C', dest, ...safe, 'sparse-checkout', 'set', '--no-cone', `/${sub.replace(/\/$/, '')}/`]);
+      if (q.code === 0) q = run('git', ['-C', dest, ...safe, '-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']);
+      if (q.code !== 0) fs.rmSync(dest, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      return q;
+    };
+    if (sub && !/(^|\/)\.\.(\/|$)/.test(sub)) r = onlySub(ref || 'HEAD');
+    if (r && r.code === 0) {
+      // done: only the mod's folder arrived
+    } else if (ref && /^[0-9a-f]{40}$/.test(ref)) {
       fs.mkdirSync(dest);
       run('git', ['init', '-q', dest]);
       r = run('git', ['-C', dest, ...safe, 'fetch', '-q', '--depth', '1', url, ref]);
@@ -1202,6 +1218,15 @@ export async function importCmd(a, out) {
         writeJson(path.join(dest, '.pending.json'), { hash: s.hash, approval: s.approval, source: s.source });
       }
       const ids = waiting.map((s) => s.v.mod.id);
+      // official catalog mods on the person's own Mac: the agent opens the approval window; only their click approves
+      if (windowApproval(waiting.map((s) => ({ id: s.v.mod.id, v: s.v, source: s.source, intent: '' })))) {
+        out.lines.push(`✋ Not added yet, and nothing of it has run. ${ids.length > 1 ? 'These are official ModJolt mods' : 'This is an official ModJolt mod'} (pinned in the catalog). The user approves ${ids.length > 1 ? 'them' : 'it'} in a ModJolt window on their screen:`);
+        out.lines.push(`    cd ${root} && ${BRAND.command} approve ${ids.join(' ')}`);
+        out.lines.push(`  after the user clicks Approve, the same import finishes it:  cd ${root} && ${BRAND.command} import ${shq(src)}`);
+        out.next = `tell the user a ModJolt window is about to open and that only their click approves it; then run: cd ${root} && ${BRAND.command} approve ${ids.join(' ')}   and when it prints "approved": ${BRAND.command} import ${shq(src)}   (never click or answer the window yourself)`;
+        out.code = 2;
+        return;
+      }
       out.lines.push(`✋ Not added, and nothing of it has run. ${ids.length > 1 ? 'These mods are' : 'This mod is'} someone else's code: it runs on this machine (its checks, and then the app with it) only after the user approves exactly this content, in their own terminal:`);
       out.lines.push(`    cd ${root} && ${process.env.MODJOLT_INVOKE || process.env.APEX_INVOKE || BRAND.command} approve${ids.length > 1 ? '' : ` ${ids[0]}`}`);
       out.lines.push('  (to read its code first: add --preview to the same import)');
@@ -1312,6 +1337,55 @@ const patchOf = (dir, sha) => {
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
 };
 
+// ---- approval in a window on the person's own Mac (official catalog mods only) ------------------------
+//
+// An agent may start `modjolt approve` for an official mod (its catalog entry at a pinned commit): a macOS
+// window opens on the person's screen, and only a click on Approve approves. The agent cannot answer it (no
+// terminal input; scripting another app's clicks needs the Accessibility permission, which ModJolt never asks
+// for). Refuse is the default button, so Return does not approve. Anyone else's mod still needs the terminal.
+const OSA = '/usr/bin/osascript';
+const DIALOG = `on run argv
+  set t to item 1 of argv
+  set f to item 2 of argv
+  repeat
+    set r to display dialog t with title "ModJolt" buttons {"Show everything", "Refuse", "Approve"} default button "Refuse" cancel button "Refuse" with icon caution giving up after 600
+    if gave up of r then return "timeout"
+    if button returned of r is "Approve" then return "approve"
+    do shell script "/usr/bin/open -e " & quoted form of f
+  end repeat
+end run`;
+function dialogCommand() {
+  // tests only: a stand-in window, honoured only in a simulation (its approvals are recorded as simulated)
+  if (process.env[SIMULATION] === '1' && process.env.MODJOLT_TEST_DIALOG) return process.env.MODJOLT_TEST_DIALOG;
+  return OSA;
+}
+export function windowApproval(items) {
+  if (process.platform !== 'darwin' && !(process.env[SIMULATION] === '1' && process.env.MODJOLT_TEST_DIALOG)) return false;
+  if (process.env.MODJOLT_NO_WINDOW === '1' || process.env.SSH_CONNECTION || process.env.SSH_TTY) return false;
+  if (!fs.existsSync(dialogCommand())) return false;
+  return items.length > 0 && items.every((it) => it.v && !it.overlayLines && !it.planOnly && !it.own && officialSource(it.source));
+}
+function askWindow(root, items, fullText) {
+  const tmp = path.join(adir(root), 'tmp');
+  fs.mkdirSync(tmp, { recursive: true });
+  const file = path.join(tmp, `approve-${items.map((i) => i.id).join('-')}.txt`);
+  fs.writeFileSync(file, fullText);
+  const one = items.length === 1 ? items[0] : null;
+  const what = one ? (one.intent.split('\n').map((l) => l.trim()).find(Boolean) || '') : items.map((i) => i.id).join(', ');
+  const files = items.reduce((n, i) => n + (i.v.files?.length || 0), 0);
+  const text = printable([
+    one ? `Approve the official ModJolt mod "${one.id}"?` : `Approve ${items.length} official ModJolt mods?`,
+    '',
+    what.length > 300 ? `${what.slice(0, 297)}...` : what,
+    '',
+    `It changes ${files} file${files === 1 ? '' : 's'} of the app. Its checks run isolated. The app with it runs with your own rights, like any program you install.`,
+    '',
+    'Your agent cannot click this window. "Show everything" opens the full code and checks.',
+  ].join('\n'));
+  const r = run(dialogCommand(), ['-e', DIALOG, text, file]);
+  return r.code === 0 && r.out.trim() === 'approve' ? 'approve' : r.out.trim() === 'timeout' ? 'timeout' : 'refuse';
+}
+
 export async function approve(a, out) {
   const root = requireRoot();
   const pendBase = path.join(adir(root), 'inbox', 'pending');
@@ -1365,22 +1439,8 @@ export async function approve(a, out) {
       items.push({ id, own: true, ownSeen: ownContentHash(root, id), where: path.join(modDir(root, id), 'patch.diff') });
     } else throw new ApexError(`There is no mod "${id}" from someone else waiting for approval.`, 'modjolt status');
   }
-  // a person, at their own terminal; never an agent's confirmation
-  const why = process.env[SIMULATION] === '1' ? (!process.stdin.isTTY || !process.stdout.isTTY ? 'it is not running in a terminal' : null) : agentContext();
-  if (why) {
-    const cmd = `cd ${root} && ${userCommand()} approve ${ids.join(' ')}`;
-    const where = process.platform === 'darwin'
-      ? "Open the Mac's Terminal app (Command-Space, type Terminal)"
-      : "Open your system's terminal app";
-    const inAgent = why !== 'it is not running in a terminal';
-    const note = inAgent ? " A terminal inside an AI agent's app counts as the agent too." : '';
-    throw new ApexError(
-      `Approval has to come from the user at their own keyboard, and ${why}.${note} ModJolt refuses approvals it can tell come from an agent. ${where}, paste this and press Return: ${cmd}`,
-      `ask the user to ${where[0].toLowerCase()}${where.slice(1)} (not the agent's) and run:  ${cmd}`,
-      2,
-    );
-  }
-  const say = (t = '') => console.log(printable(t));
+  const shown = [];
+  const say = (t = '') => shown.push(printable(t));
   for (const it of items) {
     if (it.planOnly) say(`"${it.id}" (someone else's mod, approved earlier): the plan for writing it into your own configuration is new or changed since you approved it.`);
     if (it.own) {
@@ -1433,12 +1493,32 @@ export async function approve(a, out) {
   say('  3. the app with this code, when you start it: it runs with your own rights (your files, network and');
   say('     accounts), NOT sandboxed, like any program you install. Passing checks show it works, not that it is safe.');
   if (items.some((i) => i.overlayLines)) say('  4. a config overlay: modjolt use --overlay writes exactly the plan shown above into your own configuration, with your rights (only while every check passes and the installed version is the pinned one; modjolt use --off takes it out)');
-  const word = items.length === 1 ? items[0].id : `approve ${items.length}`;
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  // input that ends without an answer is a refusal, never a crash
-  const answer = await new Promise((res) => { rl.on('close', () => res('')); rl.question(`Type "${word}" to approve, anything else to refuse: `, res); });
-  rl.close();
-  if (answer.trim() !== word) { out.lines.push('Not approved. Nothing of it runs.'); out.code = 1; return; }
+  // a person, at their own terminal; never an agent's confirmation
+  const why = process.env[SIMULATION] === '1' ? (!process.stdin.isTTY || !process.stdout.isTTY ? 'it is not running in a terminal' : null) : agentContext();
+  if (why && windowApproval(items)) {
+    const ans = askWindow(root, items, shown.join('\n'));
+    if (ans !== 'approve') { out.lines.push(ans === 'timeout' ? 'Not approved: the ModJolt window was not answered in 10 minutes. Nothing of it runs.' : 'Not approved: the user refused in the ModJolt window. Nothing of it runs.'); out.code = 1; return; }
+  } else if (why) {
+    const cmd = `cd ${root} && ${userCommand()} approve ${ids.join(' ')}`;
+    const where = process.platform === 'darwin'
+      ? "Open the Mac's Terminal app (Command-Space, type Terminal)"
+      : "Open your system's terminal app";
+    const inAgent = why !== 'it is not running in a terminal';
+    const note = inAgent ? " A terminal inside an AI agent's app counts as the agent too." : '';
+    throw new ApexError(
+      `Approval has to come from the user at their own keyboard, and ${why}.${note} ModJolt refuses approvals it can tell come from an agent. ${where}, paste this and press Return: ${cmd}`,
+      `ask the user to ${where[0].toLowerCase()}${where.slice(1)} (not the agent's) and run:  ${cmd}`,
+      2,
+    );
+  } else {
+    console.log(shown.join('\n'));
+    const word = items.length === 1 ? items[0].id : `approve ${items.length}`;
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    // input that ends without an answer is a refusal, never a crash
+    const answer = await new Promise((res) => { rl.on('close', () => res('')); rl.question(`Type "${word}" to approve, anything else to refuse: `, res); });
+    rl.close();
+    if (answer.trim() !== word) { out.lines.push('Not approved. Nothing of it runs.'); out.code = 1; return; }
+  }
   // what was shown is what is approved: nothing installed may have changed while the person read it
   const cfgNow0 = loadCfg(root);
   const planNow = (it) => planSpec(it.planOnly ? cfgNow0.overlay : effectiveOverlay(cfgNow0, it.spec), it.files, cfgNow0.base.sha).hash;

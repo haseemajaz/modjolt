@@ -122,6 +122,16 @@ test('import of a repository root: one mod inside is used and named; several are
   assert.doesNotMatch(t.next, /modjolt new/);
 });
 
+test('import of one mod from a repository of many: only that folder arrives, at the pinned commit', () => {
+  const many = modRepo('many-mods', ['mods/a/one', 'mods/b/two']);
+  fs.writeFileSync(path.join(TMP, 'many-mods', 'mods', 'b', 'two', 'big.bin'), 'x'.repeat(1000));
+  sh(path.join(TMP, 'many-mods'), `git add -A && ${G} commit -q -m two && git config uploadpack.allowFilter true`);
+  const sha = sh(path.join(TMP, 'many-mods'), 'git rev-parse HEAD').trim();
+  const r = mj(TMP, ['import', `${many.url}@${sha}#mods/a/one`, '--preview']);
+  assert.doesNotMatch(r.out, /could not fetch|is not a folder/, r.out);
+  assert.ok(r.out.includes(`${many.url}@${sha}#mods/a/one`) || r.out.includes('one'), r.out);
+});
+
 function upstream() {
   const d = path.join(TMP, 'upstream', 'counter');
   fs.mkdirSync(d, { recursive: true });

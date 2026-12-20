@@ -16,7 +16,7 @@ import { vm } from '../src/vm.mjs';
 const COMMANDS = {
   get: c.get, init: c.init, new: c.newMod, edit: c.edit, discard: c.discard, check: c.check, save: c.save,
   remove: c.remove, update: c.update, continue: c.cont, abort: c.abort, undo: c.rollback, rollback: c.rollback,
-  history: c.history, evidence: c.evidence, status: c.status, doctor: c.doctor, show: c.show, config: c.config, install: c.install,
+  history: c.history, evidence: c.evidence, status: c.status, doctor: c.doctor, show: c.show, card: c.card, config: c.config, install: c.install,
   export: exportCmd, import: importCmd, approve: (a, out) => (a.publish !== undefined ? approvePublish(a, out) : approve(a, out)), setup, guide, test: appTest, use, find, publish, vm,
 };
 
@@ -35,6 +35,7 @@ const HELP = `modjolt — the features you want in open-source apps you use, mad
   modjolt continue | abort                    after an update/import/remove stopped for a fix
   modjolt undo | history | rollback <n>       go back
   modjolt status | show <mod>                 what is installed and whether it is verified
+  modjolt card [mod]                          the result card: what the mod does, its proof, and what happens on update
   modjolt use [--link [folder] | --overlay [--preview] | --note "…" | --off]   make this copy the app the user really runs
                                               (--overlay: a config overlay's files, into the user's own folder)
   modjolt test [--accept --reason "…"]        the app's own tests: only failures your mods introduce
@@ -45,7 +46,7 @@ const HELP = `modjolt — the features you want in open-source apps you use, mad
   modjolt import <folder | .tgz | git url | example> [--preview]   add someone's mod (inspected, isolated); --preview: look only, nothing runs
   modjolt approve <mod>                       the user's own approval for a sensitive imported mod
   modjolt find "<words>" [--app o/r]          look for public mods on GitHub (optional; never installs)
-  modjolt setup | guide                       teach your agents; print the agent guide
+  modjolt setup | guide [sharing | overlays]  teach your agents; print the agent guide (or one of its parts)
   modjolt doctor                              whether this machine can isolate someone else's mods, and why not
   modjolt vm setup | status | verify | remove     macOS, opt-in: browser checks of someone else's mods in ModJolt's own
                                               Linux VM, labelled "VERIFIED (Linux VM on this Mac)" (needs Lima)
@@ -90,7 +91,7 @@ if (name === 'undo') args._ = ['1'];
 const fn = COMMANDS[name];
 // One command at a time per project: two at once (agents like to run things in
 // parallel) would overwrite each other's records.
-const READ_ONLY = new Set(['doctor', 'status', 'show', 'history', 'guide', 'setup', 'get', 'find', 'vm']);
+const READ_ONLY = new Set(['doctor', 'status', 'show', 'card', 'history', 'guide', 'setup', 'get', 'find', 'vm']);
 let lockDir = null;
 async function takeLock() {
   const root0 = findRoot();
