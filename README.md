@@ -15,6 +15,10 @@ Open source · No account · Nothing from a mod runs until you approve it · Mac
 
 ## Try it in a minute
 
+<p align="center"><a href="docs/brand/landing/try-it.mp4"><img src="docs/brand/landing/try-it.gif" alt="30 seconds: HTTPie as it ships says error: unrecognized arguments: --curl. In Claude Code, /modjolt:try finds a ready mod. A ModJolt window asks: Add a feature to httpie? Only you can approve this; Claude cannot click this window. Approve. ModJolt tests it first: 3 tests passed, locked away from your files. The same command now prints curl http://pie.dev/get. The app updates? Your feature comes along." width="100%"></a></p>
+
+<p align="center"><sub>A real run on a Mac with this release (<a href="docs/images/DEMO-NOTES.md">how it was made</a>).</sub></p>
+
 In Claude Code:
 
 ```text
