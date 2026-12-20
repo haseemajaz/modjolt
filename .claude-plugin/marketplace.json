@@ -1,6 +1,6 @@
 {
   "name": "modjolt",
-  "description": "Vibe modding: keep an agent's change to an everyday open-source app as a mod you can re-check, share, and update.",
+  "description": "Mods for any GitHub repo. Describe the feature in Claude Code; ModJolt turns it into a mod that installs on top of the app and keeps working when the app updates.",
   "owner": {
     "name": "Amit Spitzer",
     "url": "https://github.com/modjolt"
@@ -11,9 +11,9 @@
       "source": {
         "source": "github",
         "repo": "modjolt/modjolt",
-        "sha": "9732d2cadd49033667b5ffa692a36d2734ea84e6"
+        "sha": "5f48d4ce328a7244cc1ee4bdda417513eca399f2"
       },
-      "description": "Keep a change your coding agent makes to an open-source app as a mod you can re-check, share, and carry onto the next release. Nothing in the mod runs until you approve it."
+      "description": "Describe a feature you want in an open-source app; ModJolt makes it a tested mod that installs on top of the app and keeps working when the app updates. Nothing in a mod runs until you approve it."
     }
   ]
 }
