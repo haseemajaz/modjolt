@@ -48,9 +48,9 @@ export const LANGUAGES = [
     name: 'Swift',
     found: (root) => has(root, 'Package.swift'),
     commands: () => ({
-      install: 'swift package resolve --scratch-path .apex/swift',
-      build: 'swift build --scratch-path .apex/swift',
-      test: 'swift test --scratch-path .apex/swift',
+      install: 'swift package resolve --scratch-path .apex/cache/swift',
+      build: 'swift build --scratch-path .apex/cache/swift',
+      test: 'swift test --scratch-path .apex/cache/swift',
     }),
   },
   {
@@ -72,7 +72,7 @@ export const LANGUAGES = [
     commands: (root) => {
       // PUB_CACHE keeps the downloaded packages in .apex, like the other languages' package folders.
       const tool = pubspecTool(root);
-      return { install: `PUB_CACHE=.apex/pub-cache ${tool} pub get`, test: `${tool} test` };
+      return { install: `PUB_CACHE=.apex/cache/pub ${tool} pub get`, test: `${tool} test` };
     },
   },
 ];

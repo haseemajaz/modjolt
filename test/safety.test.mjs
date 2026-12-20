@@ -809,6 +809,8 @@ test('a check can write only the project, its untrusted zone and shared temporar
     assert.ok(tryIt('mkdir -p .apex/build && echo x > .apex/build/f', { build: true }), 'a build can');
     assert.ok(tryIt('echo x > file && echo x > "$TMPDIR/apex-sbx-$$" && rm "$TMPDIR/apex-sbx-$$"'), 'the project and the temporary folder stay writable');
     assert.ok(!tryIt('mkdir -p .apex/tmp && echo x > .apex/tmp/f'), 'nothing in .apex is open to a check');
+    assert.ok(tryIt('mkdir -p .apex/cache/zig && echo x > .apex/cache/zig/f'), 'the language tools\' cache folder is writable');
+    assert.ok(!tryIt('echo x > .apex/cache/AGENTS.md'), 'with the same guards inside it');
     assert.ok(!tryIt('mkdir -p .apex/venv/bin && echo x > .apex/venv/bin/pip'), 'not the Python the install uses');
     // instructions AI agents read in this project
     assert.ok(!tryIt('echo x > AGENTS.md'), 'no AGENTS.md');

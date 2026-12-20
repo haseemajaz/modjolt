@@ -38,11 +38,11 @@ test('a suggested install in a new language is not an isolated one: someone else
   assert.equal(splitInstall(root, guessCommands(root).install), null);
 });
 
-test('Swift: Package.swift builds and tests into .apex/swift; Xcode-only apps are ignored', () => {
+test('Swift: Package.swift builds and tests into .apex/cache/swift; Xcode-only apps are ignored', () => {
   const pkg = guessCommands(app('swift-pkg', { 'Package.swift': '// swift-tools-version: 5.9\n' }));
-  assert.equal(pkg.install, 'swift package resolve --scratch-path .apex/swift');
-  assert.equal(pkg.build, 'swift build --scratch-path .apex/swift');
-  assert.equal(pkg.test, 'swift test --scratch-path .apex/swift');
+  assert.equal(pkg.install, 'swift package resolve --scratch-path .apex/cache/swift');
+  assert.equal(pkg.build, 'swift build --scratch-path .apex/cache/swift');
+  assert.equal(pkg.test, 'swift test --scratch-path .apex/cache/swift');
   assert.equal(splitInstall(app('swift-pkg', { 'Package.swift': '// swift-tools-version: 5.9\n' }), pkg.install), null);
 
   const xcode = guessCommands(app('swift-xcode', { 'App.xcodeproj/project.pbxproj': '' }));
@@ -54,7 +54,7 @@ test('Swift: Package.swift builds and tests into .apex/swift; Xcode-only apps ar
 test('Dart: pubspec.yaml gives pub get and dart test, with the package cache inside .apex', () => {
   const files = { 'pubspec.yaml': 'name: demo\nenvironment:\n  sdk: ^3.5.0\ndependencies:\n  path: ^1.9.0\n' };
   const dart = guessCommands(app('dart-pkg', files));
-  assert.equal(dart.install, 'PUB_CACHE=.apex/pub-cache dart pub get');
+  assert.equal(dart.install, 'PUB_CACHE=.apex/cache/pub dart pub get');
   assert.equal(dart.test, 'dart test');
   assert.equal(splitInstall(app('dart-foreign', files), dart.install), null);
 });
@@ -63,7 +63,7 @@ test('Flutter: flutter under dependencies switches the commands to flutter', () 
   const flutter = guessCommands(app('flutter-app', {
     'pubspec.yaml': 'name: demo\ndependencies:\n  flutter:\n    sdk: flutter\n  cupertino_icons: ^1.0.8\n',
   }));
-  assert.equal(flutter.install, 'PUB_CACHE=.apex/pub-cache flutter pub get');
+  assert.equal(flutter.install, 'PUB_CACHE=.apex/cache/pub flutter pub get');
   assert.equal(flutter.test, 'flutter test');
 });
 

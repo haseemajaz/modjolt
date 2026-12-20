@@ -333,9 +333,12 @@ export function agentPathRegexes(root) {
 
 function protectedInProject(root, { build = false, install = false } = {}) {
   const a = path.join(root, '.apex');
-  // nothing in .apex is open to a check (its scratch space is $TMPDIR): the tool reads and runs
-  // what is there outside the sandbox (.apex/venv is the Python the install command makes)
-  const open = [...(build ? [path.join(a, 'build')] : []), ...(install ? [path.join(a, 'venv')] : [])];
+  // nothing else in .apex is open to a check (its scratch space is $TMPDIR): the tool reads and runs
+  // what is there outside the sandbox (.apex/venv is the Python the install command makes).
+  // .apex/cache is the one folder every isolated step may write: the language tools' own caches and stores
+  // (Zig, Deno, Cabal, Swift...), filled by the install and written again while the app's own tests run.
+  // ModJolt itself never reads or runs anything from it.
+  const open = [path.join(a, 'cache'), ...(build ? [path.join(a, 'build')] : []), ...(install ? [path.join(a, 'venv')] : [])];
   return {
     // all of .git: its config, hooks, refs, replace refs and objects decide what git checks out
     // and can make git run programs; a check never needs to change the repository itself
