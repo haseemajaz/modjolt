@@ -1,27 +1,21 @@
-<!-- ModJolt public landing page, built around one Claude Code journey: brand and what ModJolt does; install once (the plugin); then just ask (use an existing mod, with the VERIFIED_INSTALL pyenv request verified on macOS 2026-12-13, or make your own); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
+<!-- ModJolt public landing page, built around one Claude Code journey: the feature people asked for, installable today (requests-installable.png, real requests and real screenshots); what ModJolt does; install once (the plugin); then just ask (use an existing mod, with the VERIFIED_INSTALL pyenv request verified on macOS 2026-12-13, or make your own); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
 <p align="center">
-  <img src="docs/brand/landing/launch-hero.png" alt="ModJolt: Make the feature. Keep the change. Real examples: Excalidraw adjustable arrowheads, npm-check-updates changelog links, and Uptime Kuma ping charts." width="100%">
+  <img src="docs/brand/landing/requests-installable.png" alt="The feature you asked for years ago, installable today: TypeScript's @ts-ignore for blocks (open since 2017, 1,829 thumbs-up), VS Code's enable and disable extensions from a config file (open since 2017, 848 thumbs-up) and Nginx Proxy Manager's backup from the web UI (open since 2019, 127 thumbs-up), each with a screenshot of it working" width="100%">
 </p>
 
-**Game modding, but for the open-source apps you use every day.**
+**The feature you asked for years ago, installable today. And it keeps working when the app updates.**
 
-Claude Code writes the change. ModJolt turns it into a reusable mod with behavior checks and version pins, so you can install, combine, share and maintain your customizations.
+Open-source apps carry thousands of feature requests that never get merged. ModJolt turns one into a mod: Claude Code writes the change, ModJolt checks that it really works, pins it to the app's version, and runs the same checks again when the app updates. Take a ready one, or make your own with one sentence in Claude Code.
 
-[Download](#download) · [Use a mod](#try-it) · [Create your own](#make-your-own) · [Share a mod](#share-your-mod) · [Explore the catalog](#the-catalog) · [The 50 most-wanted features](docs/most-wanted/README.md) · [Ask for a feature](https://github.com/modjolt/modjolt/issues/new?template=mod-idea.yml) · [Help out](#help-out)
+| The request | Open since | Thumbs-up | Get it |
+|---|---|---|---|
+| TypeScript: [`@ts-ignore` for a whole block](https://github.com/microsoft/TypeScript/issues/19573) | 2017 | 1,829 | [Download](https://github.com/modjolt/typescript-ignore-blocks) |
+| VS Code: [turn extensions on and off from a config file](https://github.com/microsoft/vscode/issues/40239) | 2017 | 848 | [Download](https://github.com/modjolt/vscode-workspace-extensions) |
+| Nginx Proxy Manager: [backup and restore from the web UI](https://github.com/NginxProxyManager/nginx-proxy-manager/issues/168) | 2019 | 127 | [One line in docker-compose](https://github.com/modjolt/nginx-proxy-manager-backup) |
 
-Open source · Local-first · No ModJolt account · [Platforms](docs/PLATFORMS.md) · [Security](SECURITY.md)
+[Get a feature](#download) · [Make your own](#make-your-own) · [All 71 mods](#the-catalog) · [The 50 most-wanted features](docs/most-wanted/README.md) · [Ask for a feature](https://github.com/modjolt/modjolt/issues/new?template=mod-idea.yml) · [Help out](#help-out)
 
-**Early access.** [What works today](#early-access) · [Tell us what to build next](https://github.com/modjolt/modjolt/issues/new?template=mod-idea.yml)
-
-<a name="gravity"></a>
-
-[![An Excalidraw architecture diagram with gravity on: erasing one arrow drops payments, which drags down the services tied to it; then a tower of boxes topples when its small red block is erased, and undo puts it back](docs/gravity/gravity.gif)](https://modjolt.github.io/excalidraw-gravity/)
-
-**Excalidraw, with gravity.** Erase one arrow in an architecture diagram and watch the rest come down. Nobody asked for this one. It is a ModJolt mod, like the ones below.
-
-### [▶ Play with it in your browser](https://modjolt.github.io/excalidraw-gravity/)
-
-Open your own diagram in it and record the fall. [Tell us how it runs in your browser](https://github.com/modjolt/modjolt/issues/14). [Get the mod](https://github.com/modjolt/excalidraw-gravity) · [Download it as one file](https://github.com/modjolt/modjolt/releases/download/gravity-demo-2/excalidraw-gravity.html) (8 MB, works offline) · [How it is built](docs/gravity/demo-source/README.md)
+Open source · No account · Nothing from the app runs until you approve it · [Platforms](docs/PLATFORMS.md) · [Security](SECURITY.md) · **Early access:** [what works today](#early-access)
 
 <a name="download"></a>
 
@@ -288,6 +282,18 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 **More:** [the full catalog with the requests each mod answers](docs/CATALOG.md) · [community mods by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories) (made by others, not by ModJolt; read a mod's page before you use it) · [reviewed examples](examples/NOTICE.md) for Prettier, fd and Gotify
 
 Official mods are published by ModJolt, not made or endorsed by the apps' projects, and each is for your own local copy of the app.
+
+<a name="gravity"></a>
+
+## Just for fun
+
+[![An Excalidraw architecture diagram with gravity on: erasing one arrow drops payments, which drags down the services tied to it; then a tower of boxes topples when its small red block is erased, and undo puts it back](docs/gravity/gravity.gif)](https://modjolt.github.io/excalidraw-gravity/)
+
+**Excalidraw, with gravity.** Erase one arrow in an architecture diagram and watch the rest come down. Nobody asked for this one. It is a ModJolt mod, like the ones below.
+
+### [▶ Play with it in your browser](https://modjolt.github.io/excalidraw-gravity/)
+
+Open your own diagram in it and record the fall. [Tell us how it runs in your browser](https://github.com/modjolt/modjolt/issues/14). [Get the mod](https://github.com/modjolt/excalidraw-gravity) · [Download it as one file](https://github.com/modjolt/modjolt/releases/download/gravity-demo-2/excalidraw-gravity.html) (8 MB, works offline) · [How it is built](docs/gravity/demo-source/README.md)
 
 <a name="early-access"></a>
 
