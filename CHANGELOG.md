@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0-rc.7 (not yet published)
 
 A first mod in minutes, a result you can see, and an update you notice.
 

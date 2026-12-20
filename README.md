@@ -1,4 +1,4 @@
-<!-- ModJolt public landing page, built around one Claude Code journey: mods for any GitHub repo, with features people waited years for as proof (mods-for-any-repo.png, real requests and real screenshots); what ModJolt does; install once (the plugin); then just ask (use an existing mod, with the VERIFIED_INSTALL pyenv request verified on macOS 2026-12-13, or make your own); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
+<!-- ModJolt public landing page, built around one Claude Code journey: mods for any GitHub repo, with features people waited years for as proof (mods-for-any-repo.png, real requests and real screenshots); what ModJolt does; install once (the plugin); then try it (/modjolt:try, with the VERIFIED_INSTALL HTTPie run verified on macOS 2026-12-20, or /modjolt:make); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
 <p align="center">
   <img src="docs/brand/landing/mods-for-any-repo.png" alt="Mods for any GitHub repo, even the features people waited years for: TypeScript's @ts-ignore for blocks (open since 2017, 1,829 thumbs-up), VS Code's enable and disable extensions from a config file (open since 2017, 848 thumbs-up) and Nginx Proxy Manager's backup from the web UI (open since 2019, 127 thumbs-up), each with a screenshot of it working" width="100%">
 </p>
@@ -70,37 +70,35 @@ The files that open in your browser work offline (the Playground gets its icons 
 
 One plugin brings ModJolt's skill and its `modjolt` command, pinned to the current release. You need Node.js 20, 22 or 24 (Node 25 and newer are not supported; this release was tested on Node.js 22) and git; if Node.js is missing or too old, Claude tells you what to install. There is no ModJolt account. On Linux you also need bubblewrap ([PLATFORMS](docs/PLATFORMS.md)).
 
-## Then just ask
+## Then try it
 
 <a name="try-a-mod"></a><a name="try-a-mod-today"></a><a name="try-it"></a>
 
-### Use an existing mod
+### Try a ready mod: one command
 
-Describe what you want, for example "find a ModJolt mod for &lt;app&gt; that &lt;does what you want&gt;". Claude finds published mods and imports the pinned one, then shows you what it changes, and **you approve it yourself, in your own Terminal window**. Every mod's page also has its own copy-paste request, pinned to that exact mod.
-
-The one to start with on a Mac adds an opt-in to [pyenv](https://github.com/pyenv/pyenv). No browser and no build. Paste:
-
-<!-- VERIFIED_INSTALL:BEGIN -->
 ```text
-Give me pyenv/pyenv with this exact mod: https://github.com/modjolt/pyenv-pyproject/tree/686e582a12feda02aa734bc4a311f36f35c1ca6c/pyproject and nothing else. Use ModJolt from the Claude Code plugin. Use a fresh copy of the pyenv version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then show me it working.
+/modjolt:try
 ```
 
-Claude downloads pyenv v2.9.0 into a new folder, fetches this mod, and shows you what it changes. **You approve it yourself, in your own Terminal window.** Nothing in the mod runs before that. Then the checks run. With `PYENV_PYPROJECT=1`, `pyenv version` names the Python it picked from `pyproject.toml`. Without that variable, pyenv behaves as it does today. `.python-version` still wins.
+Claude fetches [HTTPie](https://github.com/httpie/cli), adds the [`--curl` mod](https://github.com/modjolt/httpie-to-curl), and shows you the same command without it and with it: an error before, a ready curl command after. A ModJolt window opens on your Mac and asks you to approve the mod. Only your click approves it; Claude cannot. Then the mod's tests run. About a minute in all.
+
+<!-- VERIFIED_INSTALL:BEGIN -->
+Tried on a Mac on 2026-12-20: approved in the window, then HTTPie 3.2.4 with the mod in 41 seconds, 3 tests green. Any other mod: `/modjolt:try <what it does>`, for example `/modjolt:try helm package values`.
 <!-- VERIFIED_INSTALL:END -->
+
+When the app has a new release, `modjolt status` tells you, and `modjolt update` brings your mods along and tests them again.
 
 <a name="what-would-you-change"></a><a name="make-your-own"></a><a name="create-your-own"></a>
 
 ### Make your own
 
-You don't need an existing mod or anyone's permission. Describe the change in your own words:
+You don't need an existing mod or anyone's permission:
 
 ```text
-Use ModJolt to add <my feature> to a fresh local copy of <my open-source app>.
-Keep it as a reusable mod with behavior checks, let me approve anything third-party before it runs,
-then verify the feature and show me the working app.
+/modjolt:make "the feature you want" to owner/repo
 ```
 
-Claude makes the change and the checks for it, and ModJolt verifies it: a check counts only when it **fails without the change and passes with it**. Time depends mostly on the app being installed and built; a large web app like Excalidraw took about an hour the first time ([evidence](docs/EVIDENCE.md)). If the app already has a setting or plugin that does what you want, use that instead.
+Claude looks for a ready mod first, then makes the change and the tests for it. ModJolt counts a test only when it **fails without the change and passes with it**, and ends with a card: what the mod does, its proof, and what happens when the app updates. Small apps take minutes; a large web app like Excalidraw took about an hour the first time ([evidence](docs/EVIDENCE.md)). For a first mod, a small app is best: HTTPie, jq, json-server or npm-check-updates. If the app already has a setting or plugin that does what you want, use that instead.
 
 <a name="share-your-mod"></a>
 
