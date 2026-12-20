@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**68 of 70 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
+**69 of 70 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 **VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 20 mods</sub>
 
@@ -66,7 +66,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [account-notification-sound](https://github.com/modjolt/element-account-notification-sound) | One notification sound for the whole Element account: choose it once in Settings > Notifications. | v1.12.38 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/element-account-notification-sound/releases/latest) | [element-web#5891](https://github.com/element-hq/element-web/issues/5891) |
-| [sidebar-favourites-people](https://github.com/modjolt/element-sidebar-favourites-people) | Favourites and People back in Element's space bar, each with an unread badge: Settings > Sidebar. | v1.12.38 | runs; its checks do not | not checked yet | waiting | [element-web#30861](https://github.com/element-hq/element-web/issues/30861) |
+| [sidebar-favourites-people](https://github.com/modjolt/element-sidebar-favourites-people) | Favourites and People back in Element's space bar, each with an unread badge: Settings > Sidebar. | v1.12.38 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/element-sidebar-favourites-people/releases/latest) | [element-web#30861](https://github.com/element-hq/element-web/issues/30861) |
 
 **AdGuard Home** &nbsp;<sub>[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome) · 1 mod</sub>
 
