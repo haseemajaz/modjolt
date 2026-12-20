@@ -55,7 +55,7 @@ One fix, nothing else: a check that did not complete on the app without the mod 
 
 ## From 0.3.0-rc.23 to 0.4.0-rc.1
 
-See [MIGRATION.md](MIGRATION.md): what changes on macOS (browser checks of someone else's mods are refused, no screen for isolated steps), approvals (unchanged except config overlays), set-up commands that survive undo, Python locks, and Linux.
+See [MIGRATION.md](https://github.com/modjolt/modjolt/blob/v0.4.0-rc.6/docs/MIGRATION.md): what changes on macOS (browser checks of someone else's mods are refused, no screen for isolated steps), approvals (unchanged except config overlays), set-up commands that survive undo, Python locks, and Linux.
 
 ## From a version that used the `apex` command (0.3.0-rc.14 and earlier)
 
