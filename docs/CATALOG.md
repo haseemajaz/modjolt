@@ -4,7 +4,7 @@
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**66 of 68 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
+**67 of 68 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 **VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 20 mods</sub>
 
@@ -29,7 +29,7 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | [task-env-file](https://github.com/modjolt/vscode-task-env-file) | An envFile option for tasks in tasks.json, like launch.json has: the task gets the variables of a .env file. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-task-env-file/releases/latest) | [vscode#36769](https://github.com/microsoft/vscode/issues/36769) |
 | [whitespace-selection-trailing](https://github.com/modjolt/vscode-whitespace-selection-trailing) | Whitespace shown in the selection and at the ends of lines, both at once: editor.renderWhitespace "selectionAndTrailing". | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-whitespace-selection-trailing/releases/latest) | [vscode#106697](https://github.com/microsoft/vscode/issues/106697) |
 | [suggest-min-word-length](https://github.com/modjolt/vscode-suggest-min-word-length) | Suggestions only after a few typed characters: editor.suggest.minWordLength. Ctrl+Space still shows them at once. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-suggest-min-word-length/releases/latest) | [vscode#204535](https://github.com/microsoft/vscode/issues/204535) |
-| [command-center-width](https://github.com/modjolt/vscode-command-center-width) | A width setting for the Command Center in the title bar, so a long window title fits: window.commandCenterWidth. | 1.151.0 | runs; its checks do not | not checked yet | waiting | [vscode#174616](https://github.com/microsoft/vscode/issues/174616) |
+| [command-center-width](https://github.com/modjolt/vscode-command-center-width) | A width setting for the Command Center in the title bar, so a long window title fits: window.commandCenterWidth. | 1.151.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/vscode-command-center-width/releases/latest) | [vscode#174616](https://github.com/microsoft/vscode/issues/174616) |
 
 **Excalidraw** &nbsp;<sub>[excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) · 7 mods</sub>
 
