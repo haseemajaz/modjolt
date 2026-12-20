@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 69 mods for 38 apps ↓](#the-catalog)**
+**[See all 70 mods for 38 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**68 of 69 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**68 of 70 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. The other 2 are published with their checks and evidence, but are **waiting** for a checked way to install them; they don't count as ready until they have one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -245,6 +245,8 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 | **[CyberChef](https://github.com/gchq/CyberChef)** | [brotli](https://github.com/modjolt/cyberchef-brotli) | Brotli Compress and Brotli Decompress operations in CyberChef, lazily loaded. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 |  | [zstd](https://github.com/modjolt/cyberchef-zstd) | Zstd Compress and Decompress operations in CyberChef, with Detect File Type and Magic support. | v11.7.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 |  | [svg](https://github.com/modjolt/cyberchef-svg-render) | Render Image shows SVG safely (as an image, no scripts run), with an optional background. | v11.7.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
+| **[Element](https://github.com/element-hq/element-web)** | [account-notification-sound](https://github.com/modjolt/element-account-notification-sound) | One notification sound for the whole Element account: choose it once in Settings > Notifications. | v1.12.38 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/element-account-notification-sound/releases/latest) |
+|  | [sidebar-favourites-people](https://github.com/modjolt/element-sidebar-favourites-people) | Favourites and People back in Element's space bar, each with an unread badge: Settings > Sidebar. | v1.12.38 | runs; its checks do not | not checked yet | waiting |
 | **[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome)** | [rewrite-ttl](https://github.com/modjolt/adguardhome-rewrite-ttl) | DNS rewrites get their own TTL, for example 300 seconds, so devices stop asking again every 10 seconds, while blocked answers keep their short TTL. | v1.0.2 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/adguardhome-rewrite-ttl/releases/latest) |
 | **[Atuin](https://github.com/atuinsh/atuin)** | [up-inline](https://github.com/modjolt/atuin-up-inline) | Atuin's up arrow, the classic way: with up_arrow_inline = true, Up and Down step through Atuin history on the command line itself (prefix = what you typed), instead of opening the full-screen search. zsh and bash. | v18.29.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/atuin-up-inline/releases/latest) |
 | **[AWS CLI](https://github.com/aws/aws-cli)** | [config-d](https://github.com/modjolt/aws-cli-config-d) | Keep AWS profiles in separate files in ~/.aws/config.d/, one per organization or team, and the AWS CLI reads them all as part of ~/.aws/config. | 2.44.3 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/aws-cli-config-d/releases/latest) |
@@ -254,7 +256,6 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 | **[cryptii](https://github.com/cryptii/cryptii)** | [base58](https://github.com/modjolt/cryptii-base58) | Base58 and Base58Check encoding in cryptii, with Bitcoin, Flickr, Ripple or custom alphabets. | v4.0.11 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[desktop](https://github.com/desktop/desktop)** | [history-graph](https://github.com/modjolt/desktop-history-graph) | A commit graph beside the commits in GitHub Desktop's History: a lane for the main line, a lane and colour for each branch, a line from every commit to its parents. A setting in Appearance turns it off. | release-4.0.1 | runs natively | known issue | **ready**: Mac, and a [download](https://github.com/modjolt/desktop-history-graph/releases/latest) |
 | **[Docusaurus](https://github.com/facebook/docusaurus)** | [code-wrap-default](https://github.com/modjolt/docusaurus-code-wrap-default) | A site-wide option to wrap Docusaurus code blocks by default, keeping the per-block toggle. | v3.10.2 | runs; its checks do not | not checked yet | **ready**: Mac |
-| **[Element](https://github.com/element-hq/element-web)** | [account-notification-sound](https://github.com/modjolt/element-account-notification-sound) | One notification sound for the whole Element account: choose it once in Settings > Notifications. | v1.12.38 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/element-account-notification-sound/releases/latest) |
 | **[fd](https://github.com/sharkdp/fd)** | [config-file](https://github.com/modjolt/fd-config-file) | fd reads default options from a config file named by FD_CONFIG_PATH (opt-in); the command line wins and --no-config skips it. | v10.5.2 | runs natively | not checked yet | **ready**: Mac |
 | **[Flame](https://github.com/pawelmalak/flame)** | [simple-icons](https://github.com/modjolt/flame-simple-icons) | Brand icons from Simple Icons (si:github) for Flame apps and bookmarks, drawn like its Material Design icons. | v2.4.0 | runs; its checks do not | not checked yet | **ready**: Mac |
 | **[FullCalendar](https://github.com/fullcalendar/fullcalendar)** | [infinite-month](https://github.com/modjolt/fullcalendar-infinite-scroll) | A month calendar that scrolls on without an end, in both directions, with the title following along. For React, Vue, Angular and plain JavaScript. | v7.2.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/fullcalendar-infinite-scroll/releases/latest) |
