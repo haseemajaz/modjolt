@@ -183,7 +183,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 
 *Real screenshots of each mod running in its app, taken during the mod's verification run.*
 
-**[See all 70 mods for 38 apps ↓](#the-catalog)**
+**[See all 71 mods for 39 apps ↓](#the-catalog)**
 <!-- FEATURED_MODS:END -->
 
 <a name="keep-it"></a><a name="ai-made-software-easy-to-change-keeping-those-changes-is-the-hard-part"></a>
@@ -206,7 +206,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 ## The catalog
 
 <!-- CATALOG:BEGIN -->
-**69 of 70 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**70 of 71 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 | App | Mod | What you get | Verified on | On a Mac | On Linux | Ready |
 |---|---|---|---|---|---|---|
@@ -269,6 +269,7 @@ Where a caption says the app **runs on macOS, its checks do not**, the mod works
 | **[json-server](https://github.com/typicode/json-server)** | [delay](https://github.com/modjolt/json-server-delay) | A `--delay` option (in milliseconds) for json-server v1, removed upstream, to test front ends against a slow API. | v1.0.0-beta.15 | runs natively | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** | [watch](https://github.com/modjolt/mermaid-cli-watch) | mmdc --watch: re-render a Mermaid diagram every time the input file is saved. | 12.2.0 | runs; its checks do not | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[Netron](https://github.com/lutzroeder/netron)** | [tensor-heatmap](https://github.com/modjolt/netron-tensor-heatmap) | See a weight tensor as a colour heatmap under its values in Netron's sidebar. | v9.4.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/netron-tensor-heatmap/releases/latest) |
+| **[nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager)** | [backup-restore](https://github.com/modjolt/nginx-proxy-manager-backup) | Settings > Backup: download every proxy host, redirection, 404 host, stream and access list as one file, and restore it on another server from the web UI. | v2.17.1 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/nginx-proxy-manager-backup/releases/latest) |
 | **[npm-check-updates](https://github.com/raineorshine/npm-check-updates)** | [changelog-links](https://github.com/modjolt/npm-check-updates-changelog-links) | Changelog or release-notes links for each package npm-check-updates wants to upgrade. | v23.1.1 | runs natively | runs; checked in a Debian VM | **ready**: Mac, Linux |
 | **[nvm](https://github.com/nvm-sh/nvm)** | [node-version-file](https://github.com/modjolt/nvm-node-version-file) | nvm picks the Node.js version from a .node-version file when a project has no .nvmrc. | v0.42.0 | runs natively | not checked yet | **ready**: Mac |
 | **[prettier](https://github.com/prettier/prettier)** | [keep-my-code](https://github.com/modjolt/prettier-keep-my-code) | Keep method chains and destructuring on several lines in Prettier, print void tags without a slash, and ignore a range of lines in JavaScript, TypeScript, CSS and HTML. | 3.10.3 | runs natively | not checked yet | **ready**: Mac |

@@ -1,10 +1,10 @@
 # The ModJolt catalog
 
-70 official mods for 38 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
+71 official mods for 39 open-source apps. Each one except [Excalidraw gravity](https://github.com/modjolt/excalidraw-gravity) answers a real request from that app's community. Each is verified on the exact app version shown (its check fails on the stock app and passes with the mod), and has a copy-paste install request on its own page.
 
 Official mods are published by ModJolt; they are not made or endorsed by the apps' projects, and verification is not a security review. Community mods live in their authors' own repositories: [browse by topic](https://github.com/search?q=topic%3Amodjolt-mod+is%3Apublic+fork%3Atrue+-user%3Amodjolt&type=repositories).
 
-**69 of 70 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
+**70 of 71 mods are ready to use today**: someone else can install them with ModJolt 0.4.0-rc.6, on a Mac, or on Linux as checked in our Debian VM. One is published with its checks and evidence, but is **waiting** for a checked way to install it; it doesn't count as ready until it has one.
 
 **VS Code** &nbsp;<sub>[microsoft/vscode](https://github.com/microsoft/vscode) · 20 mods</sub>
 
@@ -199,6 +199,12 @@ Official mods are published by ModJolt; they are not made or endorsed by the app
 | Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
 |---|---|---|---|---|---|---|
 | [tensor-heatmap](https://github.com/modjolt/netron-tensor-heatmap) | See a weight tensor as a colour heatmap under its values in Netron's sidebar. | v9.4.0 | runs; its checks do not | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/netron-tensor-heatmap/releases/latest) | [netron#65](https://github.com/lutzroeder/netron/issues/65) ([answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)) |
+
+**nginx-proxy-manager** &nbsp;<sub>[NginxProxyManager/nginx-proxy-manager](https://github.com/NginxProxyManager/nginx-proxy-manager) · 1 mod</sub>
+
+| Mod | What you get | Verified on | On a Mac | On Linux | Ready | Requested in |
+|---|---|---|---|---|---|---|
+| [backup-restore](https://github.com/modjolt/nginx-proxy-manager-backup) | Settings > Backup: download every proxy host, redirection, 404 host, stream and access list as one file, and restore it on another server from the web UI. | v2.17.1 | runs natively | not checked yet | **ready**: Mac, and a [download](https://github.com/modjolt/nginx-proxy-manager-backup/releases/latest) | [nginx-proxy-manager#168](https://github.com/NginxProxyManager/nginx-proxy-manager/issues/168) |
 
 **npm-check-updates** &nbsp;<sub>[raineorshine/npm-check-updates](https://github.com/raineorshine/npm-check-updates) · 1 mod</sub>
 
