@@ -270,6 +270,20 @@ function yarnInstall(root) {
   return 'yarn install --frozen-lockfile';
 }
 
+/** The first python3 on PATH that lives outside the home folder (the sandbox opens those), else /usr/bin/python3. */
+export function readablePython() {
+  const home = (() => { try { return fs.realpathSync(os.homedir()); } catch { return os.homedir(); } })();
+  for (const d of (process.env.PATH || '').split(':')) {
+    if (!d) continue;
+    try {
+      const r = fs.realpathSync(path.join(d, 'python3'));
+      const rel = path.relative(home, r);
+      if (fs.statSync(r).isFile() && (rel.startsWith('..') || path.isAbsolute(rel))) return path.join(d, 'python3');
+    } catch { /* not there */ }
+  }
+  return '/usr/bin/python3';
+}
+
 export function guessCommands(root) {
   const has = (f) => fs.existsSync(path.join(root, f));
   const c = {};
@@ -295,7 +309,8 @@ export function guessCommands(root) {
     const lockFile = ['poetry.lock', 'pdm.lock', 'pylock.toml'].find(has) || (hashed ? 'requirements.txt' : null);
     c.install = has('uv.lock') && uv ? 'UV_PROJECT_ENVIRONMENT=.apex/venv uv sync --frozen'
       : lockFile && uv ? `python-lock ${lockFile}`
-      : uv ? `uv venv -q --allow-existing .apex/venv && uv pip install -q -p .apex/venv/bin/python ${what}`
+      // a Python the isolated steps can read: never uv's own under the home folder (blocked.mjs "unreadable Python")
+      : uv ? `uv venv -q --clear -p ${quoteArg(readablePython())} .apex/venv && uv pip install -q -p .apex/venv/bin/python ${what}`
       : `python3 -m venv .apex/venv && .apex/venv/bin/pip install -q ${what}`;
     c.hints = ['Python runs from the private environment: .apex/venv/bin/python'];
     if (nodeInstall) c.hints.push(`the app also has front-end packages (package.json). If its pages need them, add to the install: && (${nodeInstall})`);

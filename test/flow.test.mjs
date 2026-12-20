@@ -95,8 +95,8 @@ test('create: checks proven red→green, guard recognised, tree clean, one commi
   // the result card: the plain word, the proof in words, what an update does
   const c = ok(p.run('card'));
   assert.match(c.out, /✓ Works\s+shout/);
-  assert.match(c.out, /1 check fail without the mod and pass with it; 1 more keep/);
-  assert.match(c.out, /modjolt update moves the app to its next release/);
+  assert.match(c.out, /1 test fails without the feature and passes with it, and 1 more checks/);
+  assert.match(c.out, /when \S+ updates, modjolt update brings the feature along and tests it again/);
   assert.equal(sh(p.root, 'git status --porcelain'), '', 'card writes nothing');
 });
 
@@ -108,7 +108,7 @@ test('a mod whose checks do not detect it is saved as UNVERIFIED, never as verif
   const r = ok(p.run('save'));
   assert.match(r.out, /UNVERIFIED/);
   assert.match(ok(p.run('status')).out, /note\s+UNVERIFIED/);
-  assert.match(ok(p.run('card')).out, /• Try it yourself\s+note[\s\S]*no check proves it yet/);
+  assert.match(ok(p.run('card')).out, /• Try it yourself\s+note[\s\S]*no test proves it yet/);
 });
 
 // E56: under heavy load a check's run WITHOUT the mod timed out; save dropped it in silence and said VERIFIED.

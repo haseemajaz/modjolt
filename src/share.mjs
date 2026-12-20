@@ -1348,7 +1348,7 @@ const DIALOG = `on run argv
   set t to item 1 of argv
   set f to item 2 of argv
   repeat
-    set r to display dialog t with title "ModJolt" buttons {"Show everything", "Refuse", "Approve"} default button "Refuse" cancel button "Refuse" with icon caution giving up after 600
+    set r to display dialog t with title "ModJolt" buttons {"Show the code", "Not now", "Approve"} default button "Not now" cancel button "Not now" with icon caution giving up after 600
     if gave up of r then return "timeout"
     if button returned of r is "Approve" then return "approve"
     do shell script "/usr/bin/open -e " & quoted form of f
@@ -1370,17 +1370,19 @@ function askWindow(root, items, fullText) {
   fs.mkdirSync(tmp, { recursive: true });
   const file = path.join(tmp, `approve-${items.map((i) => i.id).join('-')}.txt`);
   fs.writeFileSync(file, fullText);
-  const one = items.length === 1 ? items[0] : null;
-  const what = one ? (one.intent.split('\n').map((l) => l.trim()).find(Boolean) || '') : items.map((i) => i.id).join(', ');
-  const files = items.reduce((n, i) => n + (i.v.files?.length || 0), 0);
+  const cat = catalogMods();
+  const entry = (it) => cat.find((m) => (m.pins || []).some((p) => `https://github.com/${m.repo}/tree/${p.commit}/${m.path}`.replace(/\/$/, '') === it.source));
+  const appName = (it) => { const e = entry(it); return e ? e.repo.split('/')[1].replace(/^cli$/, e.repo.split('/')[0]) : 'this app'; };
+  const short = (t, n) => (t.length > n ? `${t.slice(0, n - 3)}...` : t);
+  const lines = items.length === 1
+    ? [`Add a feature to ${appName(items[0])}?`, '', short(entry(items[0])?.benefit || items[0].intent.split('\n').map((l) => l.trim()).find(Boolean) || items[0].id, 240)]
+    : [`Add ${items.length} features?`, '', ...items.map((it) => `- ${appName(it)}: ${short(entry(it)?.benefit || it.id, 120)}`)];
   const text = printable([
-    one ? `Approve the official ModJolt mod "${one.id}"?` : `Approve ${items.length} official ModJolt mods?`,
+    ...lines,
     '',
-    what.length > 300 ? `${what.slice(0, 297)}...` : what,
+    'If you approve, ModJolt first tests it, locked away from your files. Then you can use the app with the new feature.',
     '',
-    `It changes ${files} file${files === 1 ? '' : 's'} of the app. Its checks run isolated. The app with it runs with your own rights, like any program you install.`,
-    '',
-    'Your agent cannot click this window. "Show everything" opens the full code and checks.',
+    'Only you can approve this. Claude cannot click this window.',
   ].join('\n'));
   const r = run(dialogCommand(), ['-e', DIALOG, text, file]);
   return r.code === 0 && r.out.trim() === 'approve' ? 'approve' : r.out.trim() === 'timeout' ? 'timeout' : 'refuse';

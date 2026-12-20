@@ -24,6 +24,7 @@ import {
 import { linuxBrowserProbe, noSandboxWhy, sandboxKind, sandboxStatus } from './sandbox.mjs';
 import { realBrowser } from './browser.mjs';
 import { searchRepos, searchTrouble } from './find.mjs';
+import { catalogMods } from './catalog.mjs';
 import { removeProjectAgentFiles, writeProjectAgentFiles } from './agents.mjs';
 
 // ---- finding the app ----------------------------------------------------------
@@ -885,7 +886,8 @@ export async function card(a, out) {
     const mod = loadMod(root, id);
     const v = verification(root, mod);
     const p = plainState(v);
-    const what = readIntent(root, id).split('\n').map((l) => l.trim()).find(Boolean) || id;
+    const fromCatalog = catalogMods().find((m) => mod.origin?.source && (m.pins || []).some((x) => `https://github.com/${m.repo}/tree/${x.commit}/${m.path}`.replace(/\/$/, '') === mod.origin.source));
+    const what = fromCatalog?.benefit || readIntent(root, id).split('\n').map((l) => l.trim()).find(Boolean) || id;
     const proven = v.history.proven.length;
     const guards = v.history.guards.length;
     const ev = selectedEvidence(root, id).now.map((e) => path.join(adir(root), 'evidence', id, e.path));
@@ -895,10 +897,9 @@ export async function card(a, out) {
       `${p.mark} ${p.word}   ${id}  ·  ${cfg.app} ${cfg.base.ref}`,
       `  ${what.length > 96 ? `${what.slice(0, 93)}...` : what}`,
       '',
-      `  Proof     ${proven ? `${proven} check${proven === 1 ? '' : 's'} fail without the mod and pass with it` : 'no check proves it yet'}${guards ? `; ${guards} more keep the app's own behaviour` : ''}`,
-      `  Status    ${p.why}`,
-      `  Changes   ${(mod.files || []).length} file${(mod.files || []).length === 1 ? '' : 's'} (modjolt show ${id})`,
-      `  Updates   modjolt update moves the app to its next release, carries this mod and re-runs its checks`,
+      `  Proof     ${proven ? `${proven} test${proven === 1 ? '' : 's'} fail${proven === 1 ? 's' : ''} without the feature and pass${proven === 1 ? 'es' : ''} with it` : 'no test proves it yet'}${guards ? `, and ${guards} more check${guards === 1 ? 's' : ''} the rest of the app still works` : ''}`,
+      `  Tested    ${p.why}`,
+      `  Updates   when ${(() => { const [o, n] = cfg.app.split('/'); return ['cli', 'app', 'core', 'server'].includes(n) ? o : n; })()} updates, modjolt update brings the feature along and tests it again`,
     ];
     if (newer) rows.push(`  ★ New     ${cfg.app} ${newer} is out: modjolt update`);
     if (share) rows.push(`  Share     ${share}`);
