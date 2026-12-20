@@ -1,11 +1,14 @@
-<!-- ModJolt public landing page, built around one Claude Code journey: the feature people asked for, installable today (requests-installable.png, real requests and real screenshots); what ModJolt does; install once (the plugin); then just ask (use an existing mod, with the VERIFIED_INSTALL pyenv request verified on macOS 2026-12-13, or make your own); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
+<!-- ModJolt public landing page, built around one Claude Code journey: mods for any GitHub repo, with features people waited years for as proof (mods-for-any-repo.png, real requests and real screenshots); what ModJolt does; install once (the plugin); then just ask (use an existing mod, with the VERIFIED_INSTALL pyenv request verified on macOS 2026-12-13, or make your own); the FEATURED_MODS gallery; use, combine, share, maintain; the CATALOG; what works today; trust; docs. FEATURED_MODS and CATALOG are generated from the catalog (render-catalog.py). Install text names no version or hash: the plugin is pinned to the release by its marketplace (scripts/check-release-docs.mjs enforces this); the CLI-only install lives in docs/QUICKSTART.md#install-only. Do not put a browser-check mod in VERIFIED_INSTALL until a Mac can finish it. docs/brand images are made by positioning.py from real verification screenshots. -->
 <p align="center">
-  <img src="docs/brand/landing/requests-installable.png" alt="The feature you asked for years ago, installable today: TypeScript's @ts-ignore for blocks (open since 2017, 1,829 thumbs-up), VS Code's enable and disable extensions from a config file (open since 2017, 848 thumbs-up) and Nginx Proxy Manager's backup from the web UI (open since 2019, 127 thumbs-up), each with a screenshot of it working" width="100%">
+  <img src="docs/brand/landing/mods-for-any-repo.png" alt="Mods for any GitHub repo, even the features people waited years for: TypeScript's @ts-ignore for blocks (open since 2017, 1,829 thumbs-up), VS Code's enable and disable extensions from a config file (open since 2017, 848 thumbs-up) and Nginx Proxy Manager's backup from the web UI (open since 2019, 127 thumbs-up), each with a screenshot of it working" width="100%">
 </p>
 
-**The feature you asked for years ago, installable today. And it keeps working when the app updates.**
+# Mods for any GitHub repo.
 
-Open-source apps carry thousands of feature requests that never get merged. ModJolt turns one into a mod: Claude Code writes the change, ModJolt checks that it really works, pins it to the app's version, and runs the same checks again when the app updates. Take a ready one, or make your own with one sentence in Claude Code.
+Describe the feature in Claude Code. ModJolt turns it into a mod that installs on top of the app, and keeps working when the app updates.
+
+- **Your idea, in an app you didn't write.** [Make your own](#make-your-own): one sentence in Claude Code, and ModJolt checks that it really works before you use it.
+- **The request that never got merged.** Take a ready one:
 
 | The request | Open since | Thumbs-up | Get it |
 |---|---|---|---|
